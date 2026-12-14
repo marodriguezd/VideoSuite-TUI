@@ -2,6 +2,7 @@
 
 import asyncio
 import os
+from collections import deque
 
 
 async def get_video_duration(path: str, timeout: float = 30.0) -> float | None:
@@ -83,7 +84,9 @@ async def run_ffmpeg(
 
         if proc.returncode != 0:
             log_callback(f"[Task #{idx}] ❌ FFmpeg Error\n")
-            err = stderr.decode(errors="ignore")[:500]
+            # The real error sits at the END of stderr; the first bytes
+            # are just FFmpeg's banner, which told the user nothing.
+            err = stderr.decode(errors="ignore").strip()[-500:]
             log_callback(f"{err}\n")
             return False
         else:
@@ -100,6 +103,9 @@ async def run_ffmpeg(
             await proc.wait()
         raise
     except Exception as exc:
+        if proc and proc.returncode is None:
+            proc.kill()
+            await proc.wait()
         log_callback(f"[Task #{idx}] ❌ Exception: {exc}\n")
         return False
 
@@ -111,11 +117,16 @@ async def run_ffmpeg_with_progress(
     idx: int,
     out_path: str,
     total_duration: float | None,
+    timeout: float = 3600.0,
 ) -> bool:
     """Run ffmpeg and stream progress ratio (0..1) when available.
 
     Ported from Video-Compressor-TUI; expects the command to have been built
     with emit_progress=True so FFmpeg writes ``out_time_ms=`` lines to stdout.
+
+    Like run_ffmpeg, the run is bounded by ``timeout`` seconds: on
+    expiry (or if a stream reader fails) the process is killed rather
+    than left running forever.
     """
     proc = None
     try:
@@ -127,7 +138,9 @@ async def run_ffmpeg_with_progress(
             stderr=asyncio.subprocess.PIPE,
         )
 
-        stderr_chunks: list[str] = []
+        # Keep only the LAST lines: on failure the real error is at
+        # the end of stderr, not in the banner at the start.
+        stderr_chunks: deque[str] = deque(maxlen=50)
 
         async def _read_stdout_progress():
             if not proc.stdout:
@@ -157,15 +170,24 @@ async def run_ffmpeg_with_progress(
                 line = await proc.stderr.readline()
                 if not line:
                     break
-                if len(stderr_chunks) < 50:
-                    stderr_chunks.append(line.decode(errors="ignore"))
+                stderr_chunks.append(line.decode(errors="ignore"))
 
-        await asyncio.gather(_read_stdout_progress(), _read_stderr())
+        try:
+            await asyncio.wait_for(
+                asyncio.gather(_read_stdout_progress(), _read_stderr()),
+                timeout=timeout,
+            )
+        except TimeoutError:
+            proc.kill()
+            await proc.wait()
+            log_callback(f"[Task #{idx}] ❌ Timeout after {timeout}s\n")
+            return False
+
         return_code = await proc.wait()
 
         if return_code != 0:
             log_callback(f"[Task #{idx}] ❌ FFmpeg Error\n")
-            err = "".join(stderr_chunks)[:500]
+            err = "".join(stderr_chunks).strip()[-500:]
             log_callback(f"{err}\n")
             return False
 
@@ -183,5 +205,8 @@ async def run_ffmpeg_with_progress(
             await proc.wait()
         raise
     except Exception as exc:
+        if proc and proc.returncode is None:
+            proc.kill()
+            await proc.wait()
         log_callback(f"[Task #{idx}] ❌ Exception: {exc}\n")
         return False

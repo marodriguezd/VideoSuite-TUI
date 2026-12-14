@@ -9,10 +9,12 @@ def parse_time(s: str) -> float:
     s = s.strip()
     if not s:
         raise ValueError("Empty time")
+    if s.startswith("-"):
+        raise ValueError(f"Negative time is not allowed: {s}")
 
     # Support decimal hours (e.g., "1.5" = 1 hour 30 minutes)
     # This is the historically documented behavior
-    if s.replace(".", "", 1).replace("-", "", 1).isdigit() and ":" not in s:
+    if s.replace(".", "", 1).isdigit() and ":" not in s:
         if "." in s:
             hours = float(s)
             return hours * 3600.0
@@ -23,6 +25,8 @@ def parse_time(s: str) -> float:
     parts = [p for p in parts if p != ""]
 
     for part in parts:
+        if part.startswith("-"):
+            raise ValueError(f"Negative time is not allowed: {s}")
         if not part.replace(".", "", 1).isdigit():
             raise ValueError(f"Invalid time component: {part}")
 
