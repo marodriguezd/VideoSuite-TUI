@@ -61,8 +61,9 @@ class TestParseTime:
             parse_time("01:30:45:00")
 
     def test_negative_number(self):
-        """Parse negative number (should work)."""
-        assert parse_time("-10") == -10.0
+        """Negative times are rejected (decided behaviour change)."""
+        with pytest.raises(ValueError, match="Negative time"):
+            parse_time("-10")
 
 
 class TestFormatHhmmss:
@@ -99,3 +100,13 @@ class TestFormatHhmmss:
     def test_fractional_seconds_rounded_down(self):
         """Test that fractional seconds are truncated."""
         assert format_hhmmss(90.5) == "01:30"
+
+
+class TestParseTimeRejectsNegatives:
+    """Audit behaviour medium: negative times raise a clear error
+    instead of being silently accepted."""
+
+    @pytest.mark.parametrize("value", ["-5", "-1.5", "-1:00", "1:-30", "-0:30"])
+    def test_negative_times_raise(self, value):
+        with pytest.raises(ValueError, match="Negative time"):
+            parse_time(value)
