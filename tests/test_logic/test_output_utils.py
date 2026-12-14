@@ -2,6 +2,8 @@
 
 import os
 
+import pytest
+
 from logic import (
     ensure_output_dir,
     ensure_output_dir_verbose,
@@ -161,3 +163,32 @@ class TestEnsureOutputDirVerbose:
         success, error = ensure_output_dir_verbose(new_path)
         assert success is True
         assert os.path.exists(new_path)
+
+
+class TestValidateRelativePaths:
+    """Audit high #3: a not-yet-existing relative path resolves against
+    the cwd instead of being rejected as undeterminable."""
+
+    def test_relative_folder_in_writable_cwd(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        ok, message = validate_output_path("clips_output")
+        assert ok is True
+        assert message == ""
+
+    def test_nested_relative_path_in_writable_cwd(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        ok, _ = validate_output_path(os.path.join("foo", "bar"))
+        assert ok is True
+
+    @pytest.mark.skipif(os.geteuid() == 0, reason="root bypasses permission bits")
+    def test_relative_path_under_unwritable_dir(self, tmp_path, monkeypatch):
+        locked = tmp_path / "locked"
+        locked.mkdir()
+        locked.chmod(0o500)
+        monkeypatch.chdir(locked)
+        try:
+            ok, message = validate_output_path("clips_output")
+            assert ok is False
+            assert message != ""
+        finally:
+            locked.chmod(0o700)

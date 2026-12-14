@@ -25,15 +25,21 @@ def get_output_directory(
 
 
 def validate_output_path(path: str) -> tuple[bool, str]:
-    """Validate that the output path (or its nearest existing parent) is writable."""
-    check = path
-    while check and not os.path.exists(check):
+    """Validate that the output path (or its nearest existing parent) is writable.
+
+    Relative paths are anchored at the current working directory first:
+    without that, a not-yet-existing relative path ("clips_output",
+    "foo/bar") walked its parents up to the empty string and was
+    rejected as undeterminable even with a writable cwd.
+    """
+    check = os.path.abspath(path)
+    while not os.path.exists(check):
         parent = os.path.dirname(check)
         if parent == check:
             break
         check = parent
 
-    if check and os.path.exists(check):
+    if os.path.exists(check):
         if not os.access(check, os.W_OK):
             return False, t("output.folder_not_writable", path=check)
         return True, ""
