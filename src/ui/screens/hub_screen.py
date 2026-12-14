@@ -289,9 +289,6 @@ class HubScreen(Container):
             ),
         )
 
-    def _show_error(self, message: str):
-        self.notify(message, severity="error")
-
     def watch_shared_video_path(self, new_path: str) -> None:
         """Propagate shared video path to all screens."""
         self.hub_video_input.value = new_path

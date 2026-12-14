@@ -111,15 +111,6 @@ def generate_clip_filename(
     return f"clip_{idx}_{start_formatted}_to_{end_formatted}{extension}"
 
 
-def generate_default_output_path(source_path: str, folder_name: str) -> str:
-    """Generate default output path for processed videos."""
-    if source_path:
-        video_dir = os.path.dirname(source_path) or os.getcwd()
-    else:
-        video_dir = os.getcwd()
-    return os.path.join(video_dir, folder_name)
-
-
 def build_transcode_command(
     input_path: str,
     output_path: str,

@@ -119,19 +119,12 @@ class ClipperScreen(ScreenBase):
         elif btn.id == "export_btn":
             self.export_clips()
 
-    def on_input_changed(self, event: Input.Changed) -> None:
-        pass
-
     def on_video_cleared(self) -> None:
         """Reset internal state and clear UI tables."""
         self._ranges = []
         self._next_idx = 1
         if hasattr(self, "ranges_table"):
             self.ranges_table.clear()
-
-    async def load_video_info(self):
-        """Load video info from hub's shared video path."""
-        await super().load_video_info()
 
     def add_range(self) -> None:
         start = self.start_input.value.strip()
@@ -207,7 +200,6 @@ class ClipperScreen(ScreenBase):
             self.show_status(f"❌ {t('common.error_deleting', error=exc)}", "error")
 
     def _get_output_directory(self) -> str:
-        """Get the output directory, either custom or default."""
         return get_output_directory(
             self._custom_output_path, self.video_path, CLIPPER_OUTPUT_NAME
         )

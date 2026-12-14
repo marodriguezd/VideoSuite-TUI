@@ -156,14 +156,9 @@ class SplitterScreen(ScreenBase):
             self.ranges_table.clear()
 
     def _get_output_directory(self) -> str:
-        """Get the output directory, either custom or default."""
         return get_output_directory(
             self._custom_output_path, self.video_path, SPLITTER_OUTPUT_NAME
         )
-
-    async def load_video_info(self):
-        """Load video info from hub's shared video path."""
-        await super().load_video_info()
 
     def split_video(self):
         try:

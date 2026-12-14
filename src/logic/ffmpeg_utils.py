@@ -87,7 +87,6 @@ async def run_ffmpeg(
             log_callback(f"{err}\n")
             return False
         else:
-            # Check file exists before getting size
             if os.path.exists(out_path):
                 file_size = os.path.getsize(out_path) / (1024 * 1024)
                 log_callback(f"[Task #{idx}] ✅ Completed ({file_size:.1f} MB)\n")

@@ -25,17 +25,14 @@ class SplitterGUI(ctk.CTkFrame):
         self.shared_state = shared_state
         self.ranges = []
 
-        # Configure grid
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(3, weight=1)
 
-        # Title
         self.label = ctk.CTkLabel(
             self, text="Video Splitter", font=ctk.CTkFont(size=24, weight="bold")
         )
         self.label.grid(row=0, column=0, padx=20, pady=(20, 10))
 
-        # Config Area
         self.config_frame = ctk.CTkFrame(self)
         self.config_frame.grid(row=1, column=0, padx=20, pady=10, sticky="ew")
         self.config_frame.grid_columnconfigure(2, weight=1)
@@ -72,7 +69,6 @@ class SplitterGUI(ctk.CTkFrame):
         )
         self.gen_button.grid(row=0, column=4, padx=10, pady=10)
 
-        # Queue Label
         self.queue_label = ctk.CTkLabel(
             self,
             text=t("splitter.generated_chunks_label"),
@@ -80,12 +76,10 @@ class SplitterGUI(ctk.CTkFrame):
         )
         self.queue_label.grid(row=2, column=0, padx=20, pady=(10, 0), sticky="w")
 
-        # Queue Display
         self.queue_frame = ctk.CTkScrollableFrame(self)
         self.queue_frame.grid(row=3, column=0, padx=20, pady=10, sticky="nsew")
         self.queue_frame.grid_columnconfigure(0, weight=1)
 
-        # Options Area
         self.options_frame = ctk.CTkFrame(self)
         self.options_frame.grid(row=4, column=0, padx=20, pady=10, sticky="ew")
 
@@ -97,7 +91,6 @@ class SplitterGUI(ctk.CTkFrame):
         )
         self.precise_check.grid(row=0, column=0, padx=10, pady=10)
 
-        # Export Area
         self.export_button = ctk.CTkButton(
             self,
             text=t("common.start_export"),
@@ -134,7 +127,6 @@ class SplitterGUI(ctk.CTkFrame):
         if not val_str:
             return
 
-        # Need video duration
         self.status_label.configure(text=t("splitter.getting_duration"))
         threading.Thread(
             target=self._run_get_duration, args=(video_path, val_str), daemon=True

@@ -19,11 +19,9 @@ def parse_time(s: str) -> float:
         else:
             return float(s)
 
-    # Handle colon-separated formats
     parts = s.split(":")
     parts = [p for p in parts if p != ""]
 
-    # Validate parts
     for part in parts:
         if not part.replace(".", "", 1).isdigit():
             raise ValueError(f"Invalid time component: {part}")
@@ -50,7 +48,7 @@ def parse_time(s: str) -> float:
 
 
 def format_hhmmss(seconds: float) -> str:
-    """Format seconds into HH:MM:SS or MM:SS, preserving sub-second precision."""
+    """Format seconds into HH:MM:SS or MM:SS (whole seconds)."""
     if seconds < 0:
         seconds = 0
 
@@ -64,21 +62,3 @@ def format_hhmmss(seconds: float) -> str:
         return f"{h:02d}:{m:02d}:{s:02d}"
     else:
         return f"{m:02d}:{s:02d}"
-
-
-def format_hhmmss_with_ms(seconds: float) -> str:
-    """Format seconds into HH:MM:SS.mm (with centiseconds)."""
-    if seconds < 0:
-        seconds = 0
-
-    total_seconds = int(seconds)
-    ms = int((seconds - total_seconds) * 100)
-
-    h = total_seconds // 3600
-    m = (total_seconds % 3600) // 60
-    s = total_seconds % 60
-
-    if h:
-        return f"{h:02d}:{m:02d}:{s:02d}.{ms:02d}"
-    else:
-        return f"{m:02d}:{s:02d}.{ms:02d}"
