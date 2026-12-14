@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
+import tempfile
+from datetime import datetime
 from typing import Any
 
 DEFAULT_SPLITTER_MODE = "time"
@@ -16,28 +19,69 @@ def get_preferences_path() -> str:
     return os.path.expanduser("~/.config/video-slice-tui/preferences.json")
 
 
+def _backup_corrupt_file(pref_path: str) -> None:
+    """Move an unparseable preferences file aside instead of losing it.
+
+    The backup keeps the original bytes next to the preferences file so
+    a corrupt JSON never gets silently swallowed and then overwritten
+    by the next save.
+    """
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    with contextlib.suppress(OSError):
+        os.replace(pref_path, f"{pref_path}.corrupt-{stamp}")
+
+
 def load_preferences(path: str | None = None) -> dict[str, Any]:
-    """Load preferences from disk."""
+    """Load preferences from disk.
+
+    A missing file yields ``{}``. A file that does not parse is first
+    backed up (see ``_backup_corrupt_file``) and then yields ``{}``, so
+    the app keeps running without destroying the stored settings.
+    """
     pref_path = path or get_preferences_path()
     try:
         with open(pref_path, encoding="utf-8") as f:
             data = json.load(f)
-            if isinstance(data, dict):
-                return data
-    except Exception:
-        pass
-    return {}
+    except FileNotFoundError:
+        return {}
+    except json.JSONDecodeError, UnicodeDecodeError:
+        _backup_corrupt_file(pref_path)
+        return {}
+    except OSError:
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 def save_preferences(preferences: dict[str, Any], path: str | None = None) -> bool:
-    """Save preferences to disk."""
+    """Save preferences to disk, atomically.
+
+    The JSON goes to a temporary file in the same directory and is
+    moved over the real one with ``os.replace``, so a crash mid-write
+    can never leave a half-written (corrupt) preferences file behind.
+    """
     pref_path = path or get_preferences_path()
+    directory = os.path.dirname(pref_path) or "."
+    tmp_path: str | None = None
     try:
-        os.makedirs(os.path.dirname(pref_path), exist_ok=True)
-        with open(pref_path, "w", encoding="utf-8") as f:
+        os.makedirs(directory, exist_ok=True)
+        with tempfile.NamedTemporaryFile(
+            "w",
+            encoding="utf-8",
+            dir=directory,
+            prefix=".preferences-",
+            suffix=".tmp",
+            delete=False,
+        ) as f:
+            tmp_path = f.name
             json.dump(preferences, f, indent=2, ensure_ascii=False)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, pref_path)
         return True
     except Exception:
+        if tmp_path and os.path.exists(tmp_path):
+            with contextlib.suppress(OSError):
+                os.remove(tmp_path)
         return False
 
 
