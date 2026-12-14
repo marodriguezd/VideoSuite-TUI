@@ -76,3 +76,48 @@ def test_get_last_media_dir_returns_none_when_directory_not_exists(tmp_path):
 
     assert save_preferences({"last_media_dir": str(missing_dir)}, str(pref_path))
     assert get_last_media_dir(str(pref_path)) is None
+
+
+class TestCorruptionSafety:
+    """Audit 2026-12-14, high #6: corrupt JSON is backed up, never
+    silently swallowed and overwritten; saves are atomic."""
+
+    def test_corrupt_json_is_backed_up_and_load_returns_empty(self, tmp_path):
+        pref_path = tmp_path / "preferences.json"
+        pref_path.write_text("{not valid json", encoding="utf-8")
+
+        assert load_preferences(str(pref_path)) == {}
+
+        backups = list(tmp_path.glob("preferences.json.corrupt-*"))
+        assert len(backups) == 1
+        assert backups[0].read_text(encoding="utf-8") == "{not valid json"
+        assert not pref_path.exists()
+
+    def test_save_after_corruption_keeps_the_backup(self, tmp_path):
+        pref_path = tmp_path / "preferences.json"
+        pref_path.write_text("garbage!!!", encoding="utf-8")
+        load_preferences(str(pref_path))
+
+        assert save_preferences({"language": "es"}, str(pref_path))
+        assert load_preferences(str(pref_path)) == {"language": "es"}
+        backups = list(tmp_path.glob("preferences.json.corrupt-*"))
+        assert len(backups) == 1
+        assert backups[0].read_text(encoding="utf-8") == "garbage!!!"
+
+    def test_non_dict_json_is_not_treated_as_corruption(self, tmp_path):
+        pref_path = tmp_path / "preferences.json"
+        pref_path.write_text("[1, 2, 3]", encoding="utf-8")
+
+        assert load_preferences(str(pref_path)) == {}
+        assert pref_path.exists()
+        assert not list(tmp_path.glob("*.corrupt-*"))
+
+    def test_save_leaves_no_temp_files(self, tmp_path):
+        pref_path = tmp_path / "preferences.json"
+        assert save_preferences({"a": 1}, str(pref_path))
+        assert [p.name for p in tmp_path.iterdir()] == ["preferences.json"]
+
+    def test_save_with_bare_filename(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        assert save_preferences({"a": 1}, "prefs.json")
+        assert load_preferences("prefs.json") == {"a": 1}
