@@ -3,6 +3,7 @@
 from collections.abc import Callable
 
 from textual.app import ComposeResult
+from textual.binding import Binding
 from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import Button, Input, Static, TextArea
@@ -13,6 +14,11 @@ from logic.input_parsing import clean_pasted_path
 
 class PathPrompt(ModalScreen[str | list[str] | None]):
     """Ask for one path, or one path per line for a multi-file selection."""
+
+    # Escape cancels the dialog (same as the Cancel button). Without
+    # this binding the key falls through to the App's escape-to-quit
+    # binding and closes the whole application from inside the modal.
+    BINDINGS = [Binding("escape", "cancel_prompt", show=False)]
 
     CSS = """
     PathPrompt { align: center middle; }
@@ -48,6 +54,9 @@ class PathPrompt(ModalScreen[str | list[str] | None]):
             with Horizontal(id="path-actions"):
                 yield Button(t("dialog.cancel"), id="path-cancel")
                 yield Button(t("dialog.use_path"), id="path-confirm", variant="primary")
+
+    def action_cancel_prompt(self) -> None:
+        self.dismiss(None)
 
     def on_mount(self) -> None:
         self.set_focus(self.query_one(TextArea if self.multi else Input))
