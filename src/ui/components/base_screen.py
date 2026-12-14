@@ -1,6 +1,5 @@
 """Base screen class for Video Slice TUI screens."""
 
-import asyncio
 import os
 
 from textual.app import ComposeResult
@@ -175,14 +174,21 @@ class ScreenBase(Container):
 
     def show_status(self, message: str, style: str = "", duration: float = 3.0):
         self.status_bar.update(message)
-        self.status_bar.set_class(bool(style), style)
+        if style:
+            self.status_bar.set_class(True, style)
+        # One governed timer per screen: a new message cancels the
+        # previous timer, so an old countdown can never erase a newer
+        # message (the old code spawned one orphan asyncio task per
+        # call, and whichever slept longest won).
+        if getattr(self, "_status_timer", None) is not None:
+            self._status_timer.stop()
+            self._status_timer = None
         if style not in ("error",):
+            self._status_timer = self.set_timer(duration, self._clear_status)
 
-            async def _clear():
-                await asyncio.sleep(duration)
-                self.status_bar.update("")
-
-            asyncio.create_task(_clear())
+    def _clear_status(self) -> None:
+        self._status_timer = None
+        self.status_bar.update("")
 
     def open_file_dialog(self, callback, multi: bool = False):
         """Open the native media chooser, falling back to terminal path entry."""
