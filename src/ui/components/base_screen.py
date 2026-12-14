@@ -2,6 +2,7 @@
 
 import os
 
+from textual import work
 from textual.app import ComposeResult
 from textual.containers import Container
 from textual.reactive import reactive
@@ -10,7 +11,143 @@ from textual.widgets import (
 )
 
 from i18n import t
-from logic import clean_video_path, format_hhmmss, get_video_duration
+from logic import (
+    build_cut_command,
+    clean_video_path,
+    ensure_output_dir_verbose,
+    format_hhmmss,
+    generate_clip_filename,
+    get_output_directory,
+    get_video_duration,
+    run_ffmpeg,
+    validate_output_path,
+)
+
+
+class RangeExportMixin:
+    """Shared range-export engine for the TUI Clipper and Splitter.
+
+    Both tools cut the loaded video into ``self._ranges`` with
+    build_cut_command and report the aggregate verdict the same way;
+    they differ only in the output folder name and the empty-queue
+    message, which each screen sets as class attributes. (This body
+    used to exist twice, once per screen.)
+    """
+
+    output_folder_name: str = ""
+    empty_ranges_key: str = ""
+
+    def _get_output_directory(self) -> str:
+        return get_output_directory(
+            self._custom_output_path, self.video_path, self.output_folder_name
+        )
+
+    @work
+    async def export_clips(self):
+        if not self.video_path:
+            self.show_status(f"⚠️ {t('common.no_video_loaded')}", "warning")
+            return
+
+        video_path = clean_video_path(self.video_path)
+
+        if not os.path.exists(video_path):
+            self.show_status(f"❌ {t('common.file_not_found_export')}", "error")
+            return
+
+        if not self._ranges:
+            self.show_status(f"⚠️ {t(self.empty_ranges_key)}", "warning")
+            return
+
+        out_dir = self._get_output_directory()
+
+        valid, error_msg = validate_output_path(out_dir)
+        if not valid:
+            self.show_status(f"❌ {error_msg}", "error")
+            return
+
+        success, error_msg = ensure_output_dir_verbose(out_dir)
+        if not success:
+            self.show_status(
+                f"❌ {t('common.could_not_create_output_dir', error=error_msg)}",
+                "error",
+            )
+            return
+
+        use_reencode = self.reencode_cb.value
+        total = len(self._ranges)
+
+        self.progress_bar.display = True
+        self.progress_bar.update(total=total, progress=0)
+        self.progress_label.update(
+            f"🔄 {t('common.exporting_progress', completed=0, total=total)}"
+        )
+
+        self.show_status(
+            f"🚀 {t('common.starting_export', total=total, out_dir=out_dir)}",
+            "success",
+        )
+
+        completed = 0
+        failed = 0
+        extension = os.path.splitext(video_path)[1] or ".mp4"
+        for r in self._ranges:
+            out_name = generate_clip_filename(
+                r.idx,
+                r.start,
+                r.end,
+                format_hhmmss(r.start),
+                format_hhmmss(r.end),
+                extension=extension,
+            ).replace(":", "-")
+            out_path = os.path.join(out_dir, out_name)
+            duration = r.end - r.start
+
+            cmd = build_cut_command(
+                video_path, r.start, duration, out_path, use_reencode
+            )
+
+            success = await run_ffmpeg(cmd, lambda text: None, r.idx, out_path)
+            if success:
+                completed += 1
+            else:
+                failed += 1
+
+            self.progress_bar.update(progress=completed + failed)
+            self.progress_label.update(
+                "🔄 "
+                + t(
+                    "common.exporting_progress",
+                    completed=completed + failed,
+                    total=total,
+                )
+            )
+
+        self.progress_bar.display = False
+        self.progress_label.update("")
+
+        if failed == 0:
+            self.show_status(
+                "✅ "
+                + t(
+                    "common.export_complete",
+                    completed=completed,
+                    total=total,
+                    out_dir=out_dir,
+                ),
+                "success",
+            )
+        else:
+            self.show_status(
+                ("⚠️ " if completed else "❌ ")
+                + t(
+                    "common.export_finished_with_errors",
+                    completed=completed,
+                    total=total,
+                    failed=failed,
+                    out_dir=out_dir,
+                ),
+                "warning" if completed else "error",
+            )
 
 
 class ScreenBase(Container):

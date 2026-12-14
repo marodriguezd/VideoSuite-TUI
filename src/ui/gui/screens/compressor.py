@@ -1,6 +1,4 @@
-import asyncio
 import os
-import threading
 from tkinter import filedialog, messagebox
 
 import customtkinter as ctk
@@ -18,6 +16,8 @@ from logic.ffmpeg_utils import get_video_duration, run_ffmpeg_with_progress
 from logic.output_utils import ensure_output_dir_verbose, validate_output_path
 from ui.preferences import get_last_media_dir, set_last_media_dir
 
+from .base import GuiScreenBase
+
 FORMAT_VALUES = ["mp4", "mkv", "mov", "webm"]
 PRESET_VALUES = ["fast", "medium", "slow"]
 
@@ -31,7 +31,7 @@ def quality_labels() -> dict[str, str]:
     }
 
 
-class CompressorGUI(ctk.CTkFrame):
+class CompressorGUI(GuiScreenBase):
     """Compressor screen for batch-compressing/converting a queue of files.
 
     Mirror of the TUI Compressor screen: unlike Clipper/Splitter, which use
@@ -292,10 +292,6 @@ class CompressorGUI(ctk.CTkFrame):
         except Exception:
             pass
 
-    def _log(self, message):
-        self.after(0, lambda: self.status_label.configure(text=message.strip()))
-        print(message.strip())
-
     def _get_output_directory(self):
         """Hub export folder if set, else the first queued file's folder."""
         export_root = self.shared_state.get("export_path")
@@ -350,23 +346,7 @@ class CompressorGUI(ctk.CTkFrame):
         self.clear_button.configure(state="disabled")
         self.progress_bar.set(0)
 
-        threading.Thread(
-            target=self._run_processing,
-            args=(list(self.media_list), out_dir, settings),
-            daemon=True,
-        ).start()
-
-    def _run_processing(self, queue, out_dir, settings):
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-        try:
-            self._batch_result = loop.run_until_complete(
-                self._process_async(queue, out_dir, settings)
-            )
-        finally:
-            loop.close()
-            self.is_processing = False
-            self.after(0, self._on_processing_finished)
+        self._run_async(self._process_async(list(self.media_list), out_dir, settings))
 
     async def _process_async(self, queue, out_dir, settings):
         total = len(queue)

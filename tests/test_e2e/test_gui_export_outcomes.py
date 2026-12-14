@@ -14,9 +14,8 @@ import customtkinter as ctk
 import pytest
 
 import i18n as i18n_module
-import src.ui.gui.screens.clipper as clipper_mod
+import src.ui.gui.screens.base as base_mod
 import src.ui.gui.screens.merger as merger_mod
-import src.ui.gui.screens.splitter as splitter_mod
 from logic.models import Range
 from src.ui.gui.screens.clipper import ClipperGUI
 from src.ui.gui.screens.merger import MergerGUI
@@ -65,8 +64,8 @@ def _run(screen, coro):
 
 class TestGuiClipperOutcomes:
     def test_failure_shows_warning_not_success(self, mock_app, monkeypatch, tmp_path):
-        box = _fake_messagebox(monkeypatch, clipper_mod)
-        monkeypatch.setattr(clipper_mod, "run_ffmpeg", _fake_ffmpeg(False))
+        box = _fake_messagebox(monkeypatch, base_mod)
+        monkeypatch.setattr(base_mod, "run_ffmpeg", _fake_ffmpeg(False))
         screen = ClipperGUI(mock_app, mock_app.shared_state)
         screen.ranges = [Range(0.0, 5.0, 1), Range(5.0, 9.0, 2)]
         _run(
@@ -79,8 +78,8 @@ class TestGuiClipperOutcomes:
         assert "0/2" in body and "2 failed" in body
 
     def test_success_shows_info(self, mock_app, monkeypatch, tmp_path):
-        box = _fake_messagebox(monkeypatch, clipper_mod)
-        monkeypatch.setattr(clipper_mod, "run_ffmpeg", _fake_ffmpeg(True))
+        box = _fake_messagebox(monkeypatch, base_mod)
+        monkeypatch.setattr(base_mod, "run_ffmpeg", _fake_ffmpeg(True))
         screen = ClipperGUI(mock_app, mock_app.shared_state)
         screen.ranges = [Range(0.0, 5.0, 1)]
         _run(
@@ -93,8 +92,8 @@ class TestGuiClipperOutcomes:
 
 class TestGuiSplitterOutcomes:
     def test_failure_shows_warning_not_success(self, mock_app, monkeypatch, tmp_path):
-        box = _fake_messagebox(monkeypatch, splitter_mod)
-        monkeypatch.setattr(splitter_mod, "run_ffmpeg", _fake_ffmpeg(False))
+        box = _fake_messagebox(monkeypatch, base_mod)
+        monkeypatch.setattr(base_mod, "run_ffmpeg", _fake_ffmpeg(False))
         screen = SplitterGUI(mock_app, mock_app.shared_state)
         screen.ranges = [Range(0.0, 5.0, 1)]
         _run(

@@ -8,8 +8,7 @@ shared video path and must survive it being set or cleared.
 import pytest
 
 import i18n as i18n_module
-import ui.screens.clipper_screen as clipper_mod
-import ui.screens.splitter_screen as splitter_mod
+import ui.components.base_screen as base_mod
 from logic.models import Range
 from ui import VideoSliceApp
 from ui.screens import ClipperScreen, HubScreen, MergerScreen, SplitterScreen
@@ -29,10 +28,11 @@ def _fake_ffmpeg(result):
     return fake
 
 
-async def _run_export(screen_cls, module, tmp_path, monkeypatch, result):
+async def _run_export(screen_cls, tmp_path, monkeypatch, result):
     video = tmp_path / "video.mp4"
     video.write_bytes(b"fake")
-    monkeypatch.setattr(module, "run_ffmpeg", _fake_ffmpeg(result))
+    # The export engine lives in the shared RangeExportMixin now.
+    monkeypatch.setattr(base_mod, "run_ffmpeg", _fake_ffmpeg(result))
     app = VideoSliceApp()
     async with app.run_test() as pilot:
         screen = app.query_one(screen_cls)
@@ -52,23 +52,17 @@ async def _run_export(screen_cls, module, tmp_path, monkeypatch, result):
 
 class TestClipperSplitterOutcomes:
     async def test_clipper_reports_failures(self, tmp_path, monkeypatch):
-        status = await _run_export(
-            ClipperScreen, clipper_mod, tmp_path, monkeypatch, result=False
-        )
+        status = await _run_export(ClipperScreen, tmp_path, monkeypatch, result=False)
         assert "finished with errors" in status
         assert "0/2" in status
 
     async def test_clipper_reports_success(self, tmp_path, monkeypatch):
-        status = await _run_export(
-            ClipperScreen, clipper_mod, tmp_path, monkeypatch, result=True
-        )
+        status = await _run_export(ClipperScreen, tmp_path, monkeypatch, result=True)
         assert "Export complete" in status
         assert "2/2" in status
 
     async def test_splitter_reports_failures(self, tmp_path, monkeypatch):
-        status = await _run_export(
-            SplitterScreen, splitter_mod, tmp_path, monkeypatch, result=False
-        )
+        status = await _run_export(SplitterScreen, tmp_path, monkeypatch, result=False)
         assert "finished with errors" in status
         assert "0/2" in status
 
