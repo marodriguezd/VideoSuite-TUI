@@ -268,6 +268,8 @@ class SplitterGUI(ctk.CTkFrame):
 
     async def _process_async(self, video_path, out_dir):
         total = len(self.ranges)
+        completed = 0
+        failed = 0
         reencode = self.precise_var.get()
         extension = os.path.splitext(video_path)[1] or ".mp4"
 
@@ -287,16 +289,51 @@ class SplitterGUI(ctk.CTkFrame):
 
             message = t("splitter.processing_chunk", current=i + 1, total=total)
             self.after(0, lambda m=message: self._log(m))
-            await run_ffmpeg(cmd, self._log, r.idx, out_path)
+            success = await run_ffmpeg(cmd, self._log, r.idx, out_path)
+            if success:
+                completed += 1
+            else:
+                failed += 1
 
             progress = (i + 1) / total
             self.after(0, lambda p=progress: self.progress_bar.set(p))
 
-        self.after(0, lambda: self._log(t("common.export_finished")))
+        self._export_result = (completed, failed, total, out_dir)
+        if failed:
+            self.after(
+                0,
+                lambda: self._log(
+                    t(
+                        "common.export_finished_with_errors",
+                        completed=completed,
+                        total=total,
+                        failed=failed,
+                        out_dir=out_dir,
+                    )
+                ),
+            )
+        else:
+            self.after(0, lambda: self._log(t("common.export_finished")))
 
     def _on_processing_finished(self):
         self.export_button.configure(state="normal")
         self.gen_button.configure(state="normal")
-        messagebox.showinfo(t("common.success"), t("common.export_success"))
-        self.status_label.configure(text=t("common.ready"))
+        completed, failed, total, out_dir = getattr(
+            self, "_export_result", (0, 0, 0, "")
+        )
+        if failed:
+            messagebox.showwarning(
+                t("common.completed_with_errors"),
+                t(
+                    "common.export_finished_with_errors",
+                    completed=completed,
+                    total=total,
+                    failed=failed,
+                    out_dir=out_dir,
+                ),
+            )
+            self.status_label.configure(text=t("common.completed_with_errors"))
+        else:
+            messagebox.showinfo(t("common.success"), t("common.export_success"))
+            self.status_label.configure(text=t("common.ready"))
         self.progress_bar.set(0)
