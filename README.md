@@ -130,14 +130,9 @@ The project includes a test suite covering unit, integration, E2E, and guardrail
 # Set video path for integration tests (Windows)
 set TEST_VIDEO_PATH=C:\Users\marod\Videos\2025-12-17 00-00-10.mp4
 
-# Run all tests
-python -m pytest tests/ -v
-
-# Run only unit tests (fast)
-python -m pytest tests/test_logic/ -v
-
-# Run with test runner script
-python run_tests.py
+# One command verifies everything: format, lint, guardrails and the
+# full test suite (under xvfb when headless)
+./gauntlet.sh
 ```
 
 ### Test Coverage:
@@ -172,8 +167,7 @@ VideoSuite-TUI/
 │   ├── test_integration/    # Integration tests
 │   └── test_e2e/            # End-to-end tests
 ├── requirements.txt         # Dependencies
-├── pytest.ini               # Pytest configuration
-└── run_tests.py             # Test runner script
+└── pytest.ini               # Pytest configuration
 ```
 
 ## 📄 License
