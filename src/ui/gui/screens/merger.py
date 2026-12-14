@@ -21,17 +21,14 @@ class MergerGUI(ctk.CTkFrame):
         self.shared_state = shared_state
         self.media_list = []
 
-        # Configure grid
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(2, weight=1)
 
-        # Title
         self.label = ctk.CTkLabel(
             self, text="Video Merger", font=ctk.CTkFont(size=24, weight="bold")
         )
         self.label.grid(row=0, column=0, padx=20, pady=(20, 10))
 
-        # Controls Area
         self.controls_frame = ctk.CTkFrame(self)
         self.controls_frame.grid(row=1, column=0, padx=20, pady=10, sticky="ew")
 
@@ -51,7 +48,6 @@ class MergerGUI(ctk.CTkFrame):
 
         self.controls_frame.grid_columnconfigure(2, weight=1)
 
-        # Queue Label
         self.queue_label = ctk.CTkLabel(
             self,
             text=t("merger.videos_to_merge"),
@@ -59,12 +55,10 @@ class MergerGUI(ctk.CTkFrame):
         )
         self.queue_label.grid(row=2, column=0, padx=20, pady=(10, 0), sticky="sw")
 
-        # Queue Display
         self.queue_frame = ctk.CTkScrollableFrame(self)
         self.queue_frame.grid(row=3, column=0, padx=20, pady=10, sticky="nsew")
         self.queue_frame.grid_columnconfigure(0, weight=1)
 
-        # Export Area
         self.export_button = ctk.CTkButton(
             self,
             text=t("merger.start_merge"),
@@ -130,7 +124,6 @@ class MergerGUI(ctk.CTkFrame):
             )
             lbl.grid(row=0, column=0, padx=10, pady=5, sticky="w")
 
-            # Simple up/down buttons
             if i > 0:
                 up_btn = ctk.CTkButton(
                     row,
@@ -213,7 +206,6 @@ class MergerGUI(ctk.CTkFrame):
             messagebox.showerror(t("common.error"), t("merger.need_two_videos_gui"))
             return
 
-        # Use first video's directory for default output if not set
         first_video = self.media_list[0]
         export_root = self.shared_state.get("export_path")
         out_dir = get_output_directory(export_root, first_video, MERGER_OUTPUT_NAME)

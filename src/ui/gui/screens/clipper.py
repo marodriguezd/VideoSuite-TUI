@@ -25,17 +25,14 @@ class ClipperGUI(ctk.CTkFrame):
         self.shared_state = shared_state
         self.ranges = []
 
-        # Configure grid
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(3, weight=1)  # Queue area expands
 
-        # Title
         self.label = ctk.CTkLabel(
             self, text="Video Clipper", font=ctk.CTkFont(size=24, weight="bold")
         )
         self.label.grid(row=0, column=0, padx=20, pady=(20, 10))
 
-        # Input Area
         self.input_frame = ctk.CTkFrame(self)
         self.input_frame.grid(row=1, column=0, padx=20, pady=10, sticky="ew")
         self.input_frame.grid_columnconfigure((1, 3), weight=1)
@@ -59,18 +56,15 @@ class ClipperGUI(ctk.CTkFrame):
         )
         self.add_button.grid(row=0, column=4, padx=10, pady=10)
 
-        # Queue Label
         self.queue_label = ctk.CTkLabel(
             self, text=t("clipper.ranges_to_export"), font=ctk.CTkFont(weight="bold")
         )
         self.queue_label.grid(row=2, column=0, padx=20, pady=(10, 0), sticky="w")
 
-        # Queue Display (Scrollable Frame)
         self.queue_frame = ctk.CTkScrollableFrame(self)
         self.queue_frame.grid(row=3, column=0, padx=20, pady=10, sticky="nsew")
         self.queue_frame.grid_columnconfigure(0, weight=1)
 
-        # Options Area
         self.options_frame = ctk.CTkFrame(self)
         self.options_frame.grid(row=4, column=0, padx=20, pady=10, sticky="ew")
 
@@ -92,7 +86,6 @@ class ClipperGUI(ctk.CTkFrame):
         self.clear_button.grid(row=0, column=1, padx=10, pady=10, sticky="e")
         self.options_frame.grid_columnconfigure(1, weight=1)
 
-        # Export Area
         self.export_button = ctk.CTkButton(
             self,
             text=t("common.start_export"),
@@ -124,7 +117,6 @@ class ClipperGUI(ctk.CTkFrame):
             start_s = parse_time(start_str)
             end_s = parse_time(end_str)
 
-            # Basic validation
             if end_s <= start_s:
                 messagebox.showerror(t("common.error"), t("clipper.end_after_start"))
                 return
@@ -134,7 +126,6 @@ class ClipperGUI(ctk.CTkFrame):
             self.ranges.append(new_range)
             self._update_queue_display()
 
-            # Clear entries
             self.start_entry.delete(0, ctk.END)
             self.end_entry.delete(0, ctk.END)
             self.start_entry.focus()
@@ -143,7 +134,6 @@ class ClipperGUI(ctk.CTkFrame):
             messagebox.showerror(t("common.error"), t("clipper.invalid_time", error=e))
 
     def _update_queue_display(self):
-        # Clear current display
         for widget in self.queue_frame.winfo_children():
             widget.destroy()
 
@@ -204,7 +194,6 @@ class ClipperGUI(ctk.CTkFrame):
 
     def _remove_range(self, index):
         self.ranges.pop(index)
-        # Re-index
         for i, r in enumerate(self.ranges):
             r.idx = i + 1
         self._update_queue_display()
@@ -287,7 +276,6 @@ class ClipperGUI(ctk.CTkFrame):
 
             await run_ffmpeg(cmd, self._log, r.idx, out_path)
 
-            # Update progress
             progress = (i + 1) / total
             self.after(0, lambda p=progress: self.progress_bar.set(p))
 

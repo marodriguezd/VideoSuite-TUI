@@ -154,12 +154,10 @@ class ScreenBase(Container):
         )
 
     def _on_hub_video_path_changed(self, path: str) -> None:
-        """Called when hub's shared_video_path changes."""
         if path != self.video_path:
             self.video_path = path
 
     def _on_hub_export_path_changed(self, path: str) -> None:
-        """Called when hub's shared_export_path changes."""
         if path != getattr(self, "_custom_output_path", ""):
             self._custom_output_path = path
 
@@ -185,9 +183,6 @@ class ScreenBase(Container):
                 self.status_bar.update("")
 
             asyncio.create_task(_clear())
-
-    def clear_status(self):
-        self.status_bar.update("")
 
     def open_file_dialog(self, callback, multi: bool = False):
         """Open the native media chooser, falling back to terminal path entry."""
@@ -235,30 +230,6 @@ class ScreenBase(Container):
             ),
         )
 
-    def try_load_path(self, path: str) -> bool:
-        """Try to load a video path from input."""
-        clean = clean_video_path(path)
-        if clean and os.path.exists(clean):
-            self.video_path = clean
-
-            # Notify Hub
-            from ui.screens.hub_screen import HubScreen
-
-            self.post_message(HubScreen.UpdateVideoPath(clean))
-            return True
-        elif not path:
-            # Handle clearing
-            self.video_path = ""
-            self._video_duration = None
-
-            # Notify Hub
-            from ui.screens.hub_screen import HubScreen
-
-            self.post_message(HubScreen.UpdateVideoPath(""))
-            self.on_video_cleared()
-            return True
-        return False
-
     def on_video_cleared(self) -> None:
         """Called when a video is cleared. Subclasses override to clear queues."""
         pass
@@ -295,16 +266,3 @@ class ScreenBase(Container):
             )
         else:
             self.show_status(f"⚠️ {t('status.no_duration')}", "warning")
-
-    def update_progress(self, current: int, total: int, label: str = ""):
-        if hasattr(self, "progress_bar"):
-            self.progress_bar.display = True
-            self.progress_bar.update(total=total, progress=current)
-        if hasattr(self, "progress_label"):
-            self.progress_label.update(label)
-
-    def hide_progress(self):
-        if hasattr(self, "progress_bar"):
-            self.progress_bar.display = False
-        if hasattr(self, "progress_label"):
-            self.progress_label.update("")

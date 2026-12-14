@@ -34,7 +34,6 @@ class TestPythonSyntax:
             os.path.join(SRC_DIR, "ui", "screens", "merger_screen.py"),
             os.path.join(SRC_DIR, "ui", "components", "base_screen.py"),
             os.path.join(SRC_DIR, "ui", "components", "file_dialog.py"),
-            os.path.join(SRC_DIR, "ui", "components", "logger.py"),
         ]
 
         for filepath in ui_files:

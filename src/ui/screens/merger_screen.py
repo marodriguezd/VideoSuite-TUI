@@ -177,14 +177,12 @@ class MergerScreen(ScreenBase):
             )
 
     def _get_default_output_path(self) -> str:
-        """Get the default output directory path."""
         if self._videos:
             base_dir = os.path.dirname(self._videos[0])
             return os.path.join(base_dir, MERGER_OUTPUT_NAME)
         return os.path.join(os.getcwd(), MERGER_OUTPUT_NAME)
 
     def _get_output_directory(self) -> str:
-        """Get the output directory, either custom or default."""
         if self._custom_output_path:
             return self._custom_output_path
         return self._get_default_output_path()

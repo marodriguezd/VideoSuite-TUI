@@ -45,17 +45,14 @@ class CompressorGUI(ctk.CTkFrame):
         self.shared_state = shared_state
         self.media_list = []
 
-        # Configure grid
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(3, weight=1)  # Queue area expands
 
-        # Title
         self.label = ctk.CTkLabel(
             self, text="Video Compressor", font=ctk.CTkFont(size=24, weight="bold")
         )
         self.label.grid(row=0, column=0, padx=20, pady=(20, 10))
 
-        # Controls Area
         self.controls_frame = ctk.CTkFrame(self)
         self.controls_frame.grid(row=1, column=0, padx=20, pady=10, sticky="ew")
 
@@ -92,7 +89,6 @@ class CompressorGUI(ctk.CTkFrame):
 
         self.controls_frame.grid_columnconfigure(4, weight=1)
 
-        # Queue Label
         self.queue_label = ctk.CTkLabel(
             self,
             text=t("compressor.files_to_compress"),
@@ -100,12 +96,10 @@ class CompressorGUI(ctk.CTkFrame):
         )
         self.queue_label.grid(row=2, column=0, padx=20, pady=(10, 0), sticky="w")
 
-        # Queue Display (Scrollable Frame)
         self.queue_frame = ctk.CTkScrollableFrame(self)
         self.queue_frame.grid(row=3, column=0, padx=20, pady=10, sticky="nsew")
         self.queue_frame.grid_columnconfigure(0, weight=1)
 
-        # Options Area
         self.options_frame = ctk.CTkFrame(self)
         self.options_frame.grid(row=4, column=0, padx=20, pady=10, sticky="ew")
 
@@ -153,7 +147,6 @@ class CompressorGUI(ctk.CTkFrame):
         self.suffix_entry.insert(0, "_compressed")
         self.suffix_entry.grid(row=0, column=7, padx=5, pady=10)
 
-        # Export Area
         self.export_button = ctk.CTkButton(
             self,
             text=t("compressor.start_batch"),
@@ -173,8 +166,6 @@ class CompressorGUI(ctk.CTkFrame):
         self.status_label.grid(row=7, column=0, padx=20, pady=(0, 10))
 
         self.is_processing = False
-
-    # -- queue management -------------------------------------------------
 
     def add_files(self, file_paths):
         """Add supported media files to the queue, skipping duplicates."""
@@ -300,8 +291,6 @@ class CompressorGUI(ctk.CTkFrame):
                 self.queue_frame._canvas.yview_scroll(delta, "units")
         except Exception:
             pass
-
-    # -- execution --------------------------------------------------------
 
     def _log(self, message):
         self.after(0, lambda: self.status_label.configure(text=message.strip()))

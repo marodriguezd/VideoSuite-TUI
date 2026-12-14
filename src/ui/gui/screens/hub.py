@@ -21,16 +21,13 @@ class HubGUI(ctk.CTkFrame):
         super().__init__(master, **kwargs)
         self.shared_state = shared_state
 
-        # Configure grid
         self.grid_columnconfigure(0, weight=1)
 
-        # Title
         self.label = ctk.CTkLabel(
             self, text="VideoSuite Hub", font=ctk.CTkFont(size=24, weight="bold")
         )
         self.label.grid(row=0, column=0, padx=20, pady=(20, 10))
 
-        # Video selection section
         self.video_frame = ctk.CTkFrame(self)
         self.video_frame.grid(row=1, column=0, padx=20, pady=10, sticky="ew")
         self.video_frame.grid_columnconfigure(1, weight=1)
@@ -52,7 +49,6 @@ class HubGUI(ctk.CTkFrame):
         )
         self.video_button.grid(row=0, column=2, padx=10, pady=10)
 
-        # Export selection section
         self.export_frame = ctk.CTkFrame(self)
         self.export_frame.grid(row=2, column=0, padx=20, pady=10, sticky="ew")
         self.export_frame.grid_columnconfigure(1, weight=1)
@@ -74,7 +70,6 @@ class HubGUI(ctk.CTkFrame):
         )
         self.export_button.grid(row=0, column=2, padx=10, pady=10)
 
-        # Language selection section
         self.language_frame = ctk.CTkFrame(self)
         self.language_frame.grid(row=3, column=0, padx=20, pady=10, sticky="ew")
 
@@ -113,11 +108,9 @@ class HubGUI(ctk.CTkFrame):
             row=1, column=0, columnspan=2, padx=10, pady=(0, 10), sticky="w"
         )
 
-        # Status Label
         self.status_label = ctk.CTkLabel(self, text="", text_color="gray")
         self.status_label.grid(row=4, column=0, padx=20, pady=10)
 
-        # Initialize entries with shared state
         self._update_ui_from_state()
 
     def _update_ui_from_state(self):

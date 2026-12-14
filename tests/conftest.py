@@ -1,4 +1,4 @@
-"""Pytest configuration and fixtures for Video-Slice-TUI tests."""
+"""Pytest configuration and fixtures for VideoSuite TUI tests."""
 
 import os
 import sys

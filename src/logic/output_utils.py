@@ -51,8 +51,6 @@ def ensure_output_dir(path: str) -> bool:
     try:
         os.makedirs(path, exist_ok=True)
         return True
-    except PermissionError:
-        return False
     except OSError:
         return False
 
