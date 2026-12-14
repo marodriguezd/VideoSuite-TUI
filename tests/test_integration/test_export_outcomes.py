@@ -52,23 +52,17 @@ async def _run_export(screen_cls, tmp_path, monkeypatch, result):
 
 class TestClipperSplitterOutcomes:
     async def test_clipper_reports_failures(self, tmp_path, monkeypatch):
-        status = await _run_export(
-            ClipperScreen, tmp_path, monkeypatch, result=False
-        )
+        status = await _run_export(ClipperScreen, tmp_path, monkeypatch, result=False)
         assert "finished with errors" in status
         assert "0/2" in status
 
     async def test_clipper_reports_success(self, tmp_path, monkeypatch):
-        status = await _run_export(
-            ClipperScreen, tmp_path, monkeypatch, result=True
-        )
+        status = await _run_export(ClipperScreen, tmp_path, monkeypatch, result=True)
         assert "Export complete" in status
         assert "2/2" in status
 
     async def test_splitter_reports_failures(self, tmp_path, monkeypatch):
-        status = await _run_export(
-            SplitterScreen, tmp_path, monkeypatch, result=False
-        )
+        status = await _run_export(SplitterScreen, tmp_path, monkeypatch, result=False)
         assert "finished with errors" in status
         assert "0/2" in status
 
