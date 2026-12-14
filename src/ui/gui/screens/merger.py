@@ -1,7 +1,5 @@
-import asyncio
 import os
 import tempfile
-import threading
 from tkinter import filedialog, messagebox
 
 import customtkinter as ctk
@@ -12,8 +10,10 @@ from logic.ffmpeg_utils import run_ffmpeg
 from logic.output_utils import ensure_output_dir_verbose, get_output_directory
 from ui.preferences import get_last_media_dir, set_last_media_dir
 
+from .base import GuiScreenBase
 
-class MergerGUI(ctk.CTkFrame):
+
+class MergerGUI(GuiScreenBase):
     """Merger screen for concatenating multiple videos into one."""
 
     def __init__(self, master, shared_state, **kwargs):
@@ -194,10 +194,6 @@ class MergerGUI(ctk.CTkFrame):
         self.media_list.pop(index)
         self._update_queue_display()
 
-    def _log(self, message):
-        self.after(0, lambda: self.status_label.configure(text=message.strip()))
-        print(message.strip())
-
     def _start_merge(self):
         if self.is_processing:
             return
@@ -228,19 +224,7 @@ class MergerGUI(ctk.CTkFrame):
         self.progress_bar.configure(mode="indeterminate")
         self.progress_bar.start()
 
-        threading.Thread(
-            target=self._run_processing, args=(out_path,), daemon=True
-        ).start()
-
-    def _run_processing(self, out_path):
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-        try:
-            loop.run_until_complete(self._process_async(out_path))
-        finally:
-            loop.close()
-            self.is_processing = False
-            self.after(0, self._on_processing_finished)
+        self._run_async(self._process_async(out_path))
 
     async def _process_async(self, out_path):
         self._merge_success = False
