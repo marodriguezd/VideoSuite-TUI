@@ -259,6 +259,7 @@ class SplitterScreen(ScreenBase):
         )
 
         completed = 0
+        failed = 0
         extension = os.path.splitext(video_path)[1] or ".mp4"
         for r in self._ranges:
             out_name = generate_clip_filename(
@@ -276,24 +277,45 @@ class SplitterScreen(ScreenBase):
                 video_path, r.start, duration, out_path, use_reencode
             )
 
-            await run_ffmpeg(cmd, lambda text: None, r.idx, out_path)
-            completed += 1
+            success = await run_ffmpeg(cmd, lambda text: None, r.idx, out_path)
+            if success:
+                completed += 1
+            else:
+                failed += 1
 
-            self.progress_bar.update(progress=completed)
+            self.progress_bar.update(progress=completed + failed)
             self.progress_label.update(
-                f"🔄 {t('common.exporting_progress', completed=completed, total=total)}"
+                "🔄 "
+                + t(
+                    "common.exporting_progress",
+                    completed=completed + failed,
+                    total=total,
+                )
             )
 
         self.progress_bar.display = False
         self.progress_label.update("")
 
-        self.show_status(
-            "✅ "
-            + t(
-                "common.export_complete",
-                completed=completed,
-                total=total,
-                out_dir=out_dir,
-            ),
-            "success",
-        )
+        if failed == 0:
+            self.show_status(
+                "✅ "
+                + t(
+                    "common.export_complete",
+                    completed=completed,
+                    total=total,
+                    out_dir=out_dir,
+                ),
+                "success",
+            )
+        else:
+            self.show_status(
+                ("⚠️ " if completed else "❌ ")
+                + t(
+                    "common.export_finished_with_errors",
+                    completed=completed,
+                    total=total,
+                    failed=failed,
+                    out_dir=out_dir,
+                ),
+                "warning" if completed else "error",
+            )

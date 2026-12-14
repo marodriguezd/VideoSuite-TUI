@@ -7,11 +7,16 @@ STRINGS = {
     "common.browse": "Browse",
     "common.clear_all": "Clear All",
     "common.could_not_create_output_dir": "Could not create output directory: {error}",
+    "common.completed_with_errors": "Completed with errors",
     "common.error": "Error",
     "common.error_deleting": "Error deleting: {error}",
     "common.error_detail": "Error: {error}",
     "common.export_complete": (
         "Export complete: {completed}/{total} clips saved in {out_dir}"
+    ),
+    "common.export_finished_with_errors": (
+        "Export finished with errors: {completed}/{total} clips "
+        "saved in {out_dir} ({failed} failed)"
     ),
     "common.export_finished": "Export Finished!",
     "common.export_success": "Export completed successfully.",

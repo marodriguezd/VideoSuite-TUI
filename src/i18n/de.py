@@ -18,11 +18,16 @@ STRINGS = {
     "common.could_not_create_output_dir": (
         "Ausgabeordner konnte nicht erstellt werden: {error}"
     ),
+    "common.completed_with_errors": "Mit Fehlern abgeschlossen",
     "common.error": "Fehler",
     "common.error_deleting": "Fehler beim Löschen: {error}",
     "common.error_detail": "Fehler: {error}",
     "common.export_complete": (
         "Export abgeschlossen: {completed}/{total} Clips in {out_dir} gespeichert"
+    ),
+    "common.export_finished_with_errors": (
+        "Export mit Fehlern beendet: {completed}/{total} Clips "
+        "in {out_dir} gespeichert ({failed} fehlgeschlagen)"
     ),
     "common.export_finished": "Export abgeschlossen!",
     "common.export_success": "Export erfolgreich abgeschlossen.",

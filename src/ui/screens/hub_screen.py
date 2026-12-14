@@ -290,7 +290,11 @@ class HubScreen(Container):
         )
 
     def watch_shared_video_path(self, new_path: str) -> None:
-        """Propagate shared video path to all screens."""
+        """Propagate shared video path to Clipper and Splitter.
+
+        The Merger is deliberately NOT touched: like the Compressor, it
+        keeps its own queue, independent of the shared video path.
+        """
         self.hub_video_input.value = new_path
 
         for screen_id in ["clipper_screen", "splitter_screen"]:
@@ -300,16 +304,6 @@ class HubScreen(Container):
                     screen.video_path = new_path
             except Exception:
                 pass
-
-        try:
-            merger = self.query_one("#merger_screen")
-            if new_path and new_path not in merger._videos:
-                merger.add_videos([new_path])
-            elif not new_path:
-                merger._videos = []
-                merger.videos_table.clear()
-        except Exception:
-            pass
 
     def watch_shared_export_path(self, new_path: str) -> None:
         """Propagate shared export path to Clipper and Splitter."""

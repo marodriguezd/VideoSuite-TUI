@@ -1,4 +1,11 @@
-"""Merger screen for Video Slice TUI."""
+"""Merger screen for combining multiple videos with FFmpeg.
+
+Like the Compressor, the Merger keeps its OWN queue of files inside
+this screen: the Hub's shared video path neither adds to nor clears
+the merge queue (the Hub propagates it only to Clipper and Splitter).
+The Hub's shared export path is honoured when set (via ScreenBase's
+``_custom_output_path``).
+"""
 
 import contextlib
 import os

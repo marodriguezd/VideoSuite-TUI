@@ -243,6 +243,7 @@ class MergerGUI(ctk.CTkFrame):
             self.after(0, self._on_processing_finished)
 
     async def _process_async(self, out_path):
+        self._merge_success = False
         # Create temporary file for concat
         with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as f:
             for path in self.media_list:
@@ -256,6 +257,7 @@ class MergerGUI(ctk.CTkFrame):
             cmd = build_concat_command(temp_list_path, out_path)
             self.after(0, lambda: self._log(t("merger.merging")))
             success = await run_ffmpeg(cmd, self._log, 0, out_path)
+            self._merge_success = success
             if success:
                 self.after(0, lambda: self._log(t("merger.merge_finished")))
             else:
@@ -271,6 +273,10 @@ class MergerGUI(ctk.CTkFrame):
         self.progress_bar.stop()
         self.progress_bar.configure(mode="determinate")
         self.progress_bar.set(1)
-        messagebox.showinfo(t("common.success"), t("merger.merge_success"))
-        self.status_label.configure(text=t("common.ready"))
+        if getattr(self, "_merge_success", True):
+            messagebox.showinfo(t("common.success"), t("merger.merge_success"))
+            self.status_label.configure(text=t("common.ready"))
+        else:
+            messagebox.showerror(t("merger.merge_failed_gui"), t("merger.merge_failed"))
+            self.status_label.configure(text=t("merger.merge_failed"))
         self.progress_bar.set(0)

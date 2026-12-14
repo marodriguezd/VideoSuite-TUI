@@ -19,11 +19,16 @@ STRINGS = {
     "common.browse": "浏览",
     "common.clear_all": "全部清除",
     "common.could_not_create_output_dir": "无法创建输出目录: {error}",
+    "common.completed_with_errors": "已完成，但有错误",
     "common.error": "错误",
     "common.error_deleting": "删除时出错: {error}",
     "common.error_detail": "错误: {error}",
     "common.export_complete": (
         "导出完成: 已在 {out_dir} 中保存 {completed}/{total} 个片段"
+    ),
+    "common.export_finished_with_errors": (
+        "导出完成，但有错误: 已保存 {completed}/{total} "
+        "个片段到 {out_dir}（{failed} 个失败）"
     ),
     "common.export_finished": "导出完成！",
     "common.export_success": "导出成功完成。",

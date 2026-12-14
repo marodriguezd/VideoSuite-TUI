@@ -23,12 +23,17 @@ STRINGS = {
     "common.could_not_create_output_dir": (
         "Impossible de créer le dossier de sortie\u00a0: {error}"
     ),
+    "common.completed_with_errors": "Terminé avec des erreurs",
     "common.error": "Erreur",
     "common.error_deleting": "Erreur lors de la suppression\u00a0: {error}",
     "common.error_detail": "Erreur\u00a0: {error}",
     "common.export_complete": (
         "Exportation terminée\u00a0: {completed}/{total} clips enregistrés "
         "dans {out_dir}"
+    ),
+    "common.export_finished_with_errors": (
+        "Exportation terminée avec des erreurs\u00a0: "
+        "{completed}/{total} clips enregistrés dans {out_dir} ({failed} en échec)"
     ),
     "common.export_finished": "Exportation terminée\u00a0!",
     "common.export_success": "Exportation terminée avec succès.",
