@@ -11,7 +11,15 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 # The only Markdown files allowed at the repository root. Internal
 # planning docs (PRDs, progress diaries) live outside the public repo.
-ALLOWED_ROOT_MARKDOWN = {"README.md", "AGENTS.md"}
+ALLOWED_ROOT_MARKDOWN = {
+    "README.md",
+    "README_ES.md",
+    "README_DE.md",
+    "README_FR.md",
+    "README_IT.md",
+    "README_ZH.md",
+    "AGENTS.md",
+}
 
 
 def test_no_internal_docs_at_repo_root():
