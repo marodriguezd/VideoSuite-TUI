@@ -1,178 +1,144 @@
-# 🎬 VideoSuite TUI
+# VideoSuite TUI
 
 [![Python 3.14+](https://img.shields.io/badge/python-3.14+-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/github/license/marodriguezd/VideoSuite-TUI)](LICENSE)
-[![FFmpeg](https://img.shields.io/badge/FFmpeg-Required-green.svg)](https://ffmpeg.org/)
-[![Tests](https://img.shields.io/badge/Tests-150%20passed-green.svg)](#-testing)
+[![CI](https://github.com/marodriguezd/VideoSuite-TUI/actions/workflows/ci.yml/badge.svg)](https://github.com/marodriguezd/VideoSuite-TUI/actions/workflows/ci.yml)
 
-**VideoSuite TUI** is a modern, high-performance video suite designed for effortless video manipulation. Built with [Textual](https://github.com/Textualize/textual) for the terminal and CustomTkinter for the desktop, it provides a suite of professional tools—Clipper, Splitter, Merger, and Compressor—powered by the robust FFmpeg engine.
+VideoSuite TUI cuts, splits, merges and compresses video files through FFmpeg. It runs as a terminal app built on Textual, or as a desktop GUI built on CustomTkinter, with the same four tools in both: Clipper, Splitter, Merger and Compressor.
 
-> **Formerly Video-Slice-TUI.** Video-Compressor-TUI was merged into this suite in the 0.2.0 release, and its repository is being archived; batch compression/conversion now lives here.
+**English** · [Español](README_ES.md) · [Deutsch](README_DE.md) · [Français](README_FR.md) · [Italiano](README_IT.md) · [简体中文](README_ZH.md)
+
+> Formerly Video-Slice-TUI. Video-Compressor-TUI was merged into this suite in the 0.2.0 release and its repository is archived; batch compression and conversion live here now.
 
 ![Hub Screen](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/hub.png)
 
----
+## Download
 
-## 🚀 Overview
+Pre-built executables are attached to each release on the [Releases page](https://github.com/marodriguezd/VideoSuite-TUI/releases): `VideoSuite-windows-x64.exe`, `VideoSuite-macos-arm64` and `VideoSuite-linux-x64`. No Python installation is needed.
 
-Tired of complex GUI video editors or bloated software? VideoSuite TUI brings professional-grade video processing directly to your terminal — or to the mirrored desktop GUI, if you prefer. It offers a clean, keyboard-centric workflow that simplifies common tasks like extracting highlights, creating chunks for social media, or concatenating multiple clips.
+FFmpeg is not included in the executables. VideoSuite drives the system `ffmpeg` and `ffprobe`, so install FFmpeg (see Prerequisites) and make sure both are on your `PATH`. The app checks at startup and tells you if they are missing.
 
-## ✨ Key Features
+## Prerequisites
 
-### 🌐 Interface languages
+- Python 3.14 or newer (only for running from source)
+- FFmpeg, installed and on your `PATH`:
+  - Windows: [gyan.dev](https://www.gyan.dev/ffmpeg/builds/)
+  - macOS: `brew install ffmpeg`
+  - Linux: `sudo apt install ffmpeg`
 
-The UI (TUI, desktop GUI and CLI) is available in **English**, **Español**, **Deutsch**, **Français**, **Italiano** and **简体中文**. The language is taken from the saved `language` preference, falling back to your system locale; set `VIDEOSUITE_LANG` to a locale code (`en`, `es`, `de`, `fr`, `it`, `zh`) to force one. You can also pick the language in the Hub of either interface; the change applies the next time the app starts.
+## Installation
 
-### 🏠 Centralized Hub
-Managing your project starts here. Select your main video and define your global export route. The Hub acts as the command center, propagating your settings across all tools for a seamless experience.
+Clone the repository and start the launcher. It creates `.venv` and installs the Python dependencies the first time it runs.
 
-### ✂️ Video Clipper
-Extract specific moments with precision. Define multiple time ranges, preview durations, and choose between lightning-fast "Stream Copy" or frame-accurate "Re-encoding".
-
-![Clipper Tool](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/clipper.png)
-
-### 🔪 Video Splitter
-Automate your content creation. Split long videos by interval (MM:SS / HH:MM:SS) or by target total chunks with a single click. Ideal for platform-specific uploads.
-
-![Splitter Tool](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/splitter.png)
-
-### 🔗 Video Merger
-Combine multiple video files into a single, high-quality output. Add videos to your queue, manage their order, and merge them instantly using the concat protocol.
-
-![Merger Tool](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/merger.png)
-
-### 🗜️ Video Compressor
-Batch-compress or convert a whole queue of files. Add files or a folder (with optional subfolders), pick an output format (MP4/MKV/MOV/WEBM), a quality profile (CRF 19/23/26/30), an encoding speed preset and a filename suffix (`_compressed` by default), and run the batch with live progress. Unlike Clipper/Splitter, which use the Hub's shared video, Compressor keeps its own file queue inside its tab; the Hub's shared export folder is honoured when set.
-
-The Compressor tab exists in both interfaces: the TUI and the desktop GUI.
-
----
-
-## 📥 Download
-
-Pre-built executables are attached to each release on the
-[Releases page](https://github.com/marodriguezd/VideoSuite-TUI/releases):
-`VideoSuite-windows-x64.exe`, `VideoSuite-macos-arm64` and
-`VideoSuite-linux-x64` — no Python installation needed.
-
-**FFmpeg is not included in the executables.** VideoSuite drives the
-system `ffmpeg`/`ffprobe`, so install FFmpeg (see Prerequisites below)
-and make sure it is on your `PATH`; the app checks at startup and tells
-you if it is missing. Prefer running from source? That route is
-unchanged — see Installation below.
-
----
-
-## 🛠️ Prerequisites
-
-- **Python 3.14+**
-- **FFmpeg**: Must be installed and accessible in your system's PATH.
-  - **Windows**: [gyan.dev](https://www.gyan.dev/ffmpeg/builds/)
-  - **macOS**: `brew install ffmpeg`
-  - **Linux**: `sudo apt install ffmpeg`
-
-## 📦 Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/marodriguezd/VideoSuite-TUI.git
-   cd VideoSuite-TUI
-   ```
-
-2. **Start the app:** the launcher creates `.venv` and installs the Python dependencies the first time it runs.
-   ```bash
-   ./arranque.sh
-   ```
-
-   To install the environment manually, run `python3 -m venv .venv` followed by `.venv/bin/python -m pip install -r requirements.txt`.
-
-## ⌨️ Usage
-
-### Launch the application:
 ```bash
-# Using the shortcut script (recommended for Linux/macOS)
-./arranque.sh          # Launches TUI
-./arranque.sh --gui    # Launches GUI
-
-# Full application with all tools
-python src/main.py         # Default (TUI)
-python src/main.py --gui   # GUI mode
-
-# Launch directly to a specific tool
-python src/main.py --tool clipper --video "C:\path\to\video.mp4"
-python src/main.py --gui --tool splitter --video "C:\path\to\video.mp4"
+git clone https://github.com/marodriguezd/VideoSuite-TUI.git
+cd VideoSuite-TUI
+./arranque.sh
 ```
 
-The TUI and desktop GUI both open native file and folder pickers. The TUI falls back to asking for a pasted path if Tkinter or a desktop display is unavailable. On Linux, install Tkinter for native dialogs (`python3-tkinter` on Fedora, `python3-tk` on Debian/Ubuntu, or `tk` on Arch Linux).
+To set up the environment manually instead, run `python3 -m venv .venv` followed by `.venv/bin/python -m pip install -r requirements.txt`.
 
-### CLI Arguments:
+## Usage
+
+```bash
+./arranque.sh            # TUI
+./arranque.sh --gui      # Desktop GUI
+
+python src/main.py                       # TUI
+python src/main.py --gui                 # Desktop GUI
+python src/main.py --tool clipper --video "/path/to/video.mp4"
+python src/main.py --gui --tool splitter --video "/path/to/video.mp4"
+```
+
 | Flag | Description |
 |------|-------------|
-| `--gui`, `-g` | Launch the **GUI** version instead of TUI |
-| `--tool <name>` | Launch specific tool: `clipper`, `splitter`, `merger`, or `compressor` |
-| `--video <path>` | Pre-load a video file (used with clipper/splitter) |
+| `--gui`, `-g` | Launch the GUI instead of the TUI |
+| `--tool <name>` | Open a specific tool: `clipper`, `splitter`, `merger` or `compressor` |
+| `--video <path>` | Pre-load a video file (used with clipper and splitter) |
 
-### Keyboard Shortcuts
+Both interfaces open native file and folder pickers. In the TUI, if Tkinter or a desktop display is unavailable, the picker falls back to asking for a pasted path. On Linux, install Tkinter for the native dialogs (`python3-tk` on Debian/Ubuntu, `python3-tkinter` on Fedora, `tk` on Arch Linux).
+
 | Key | Action |
 |-----|--------|
 | `Tab` | Cycle through controls |
-| `q` / `Esc` | Quit Application |
-| `Mouse` | Full click support for all buttons and tabs |
+| `q` / `Esc` | Quit the application (Esc closes an open dialog first) |
+| Mouse | Full click support for all buttons and tabs |
 
----
+### Interface languages
 
-## 🧪 Testing
+The TUI, the desktop GUI and the CLI speak English, Español, Deutsch, Français, Italiano and 简体中文. The language comes from the saved `language` preference, falling back to the system locale. Set `VIDEOSUITE_LANG` to a locale code (`en`, `es`, `de`, `fr`, `it`, `zh`) to force one, or pick the language in the Hub of either interface; a change there applies the next time the app starts.
 
-The project includes a test suite covering unit, integration, E2E, and guardrail scenarios. Verification is one command — `./gauntlet.sh` (ruff format check, ruff lint, guardrail tests, full suite) — and CI runs exactly that command on every pull request. Last verified run (Python 3.14, Linux, under Xvfb): **150 passed, 12 skipped**. In a headless run without `$DISPLAY`, the 8 GUI scroll tests error out at window creation (they pass with a display); the gauntlet runs the suite under `xvfb-run` automatically when no display is present.
+## Tools
 
-### Run all tests:
+### Hub
+
+The Hub holds the shared video and the shared export folder. Clipper and Splitter read both from the Hub, so one selection feeds both tools. Merger and Compressor keep their own file queues and only take the export folder from the Hub.
+
+### Clipper
+
+Define time ranges in a list and export each one as its own file. Ranges can be cut with stream copy, which is fast and does not re-encode, or with re-encoding for frame-accurate cuts.
+
+![Clipper Tool](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/clipper.png)
+
+### Splitter
+
+Split one video into chunks of equal length (an interval in MM:SS or HH:MM:SS) or into a target number of chunks. The chunks are generated as a range list and exported like Clipper ranges.
+
+![Splitter Tool](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/splitter.png)
+
+### Merger
+
+Queue several video files, order them, and merge them into a single file with FFmpeg's concat demuxer. The queue belongs to the Merger: changing or clearing the Hub's shared video does not touch it.
+
+![Merger Tool](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/merger.png)
+
+### Compressor
+
+Batch-compress or convert a queue of files. Add files or a folder (subfolders optional), pick an output format (MP4, MKV, MOV or WEBM), a quality profile (CRF 19, 23, 26 or 30), an encoding preset and a filename suffix (`_compressed` by default), then run the batch with live progress per file. Like the Merger, the Compressor keeps its own queue inside its tab.
+
+## Testing
+
+One command verifies everything: `./gauntlet.sh` runs the ruff format check, ruff lint, the guardrail tests and the full test suite, and CI runs exactly that command on every pull request. Last verified run (Python 3.14, Linux, under Xvfb): 221 passed, 13 skipped.
+
 ```bash
-# Set video path for integration tests (Windows)
-set TEST_VIDEO_PATH=C:\Users\marod\Videos\2025-12-17 00-00-10.mp4
-
-# One command verifies everything: format, lint, guardrails and the
-# full test suite (under xvfb when headless)
 ./gauntlet.sh
 ```
 
-### Test Coverage:
-- **Unit tests**: Time parsing, path cleaning, command building, models
-- **Integration tests**: FFmpeg operations with real video files
-- **E2E tests**: CLI arguments, syntax verification, imports
+The suite covers time parsing, path cleaning and FFmpeg command building (unit), FFmpeg operations against real files (integration), and CLI arguments and imports (E2E). Some integration tests use a real video file: set `TEST_VIDEO_PATH` to one to enable them.
 
----
-
-## 🏛️ Project Structure
+## Project Structure
 
 ```
 VideoSuite-TUI/
 ├── src/
 │   ├── main.py              # Unified entry point
 │   ├── logic/               # Core processing logic
-│   │   ├── __init__.py      # Module exports
-│   │   ├── time_utils.py    # Time parsing/formatting
-│   │   ├── ffmpeg_utils.py  # FFmpeg wrappers
+│   │   ├── time_utils.py    # Time parsing and formatting
+│   │   ├── ffmpeg_utils.py  # FFmpeg process runners
 │   │   ├── ffmpeg_builder.py # FFmpeg command building
-│   │   ├── input_parsing.py # Path cleaning utilities
-│   │   ├── output_utils.py  # Output path utilities
+│   │   ├── input_parsing.py # Pasted-path cleaning
+│   │   ├── output_utils.py  # Output path validation
 │   │   ├── split_utils.py   # Split range generation
 │   │   └── models.py        # Domain models
-│   └── ui/                  # Terminal interface
-│       ├── app.py           # Main App class
-│       ├── screens/         # TUI tool screens (hub, clipper, splitter, merger, compressor)
-│       ├── gui/             # Desktop GUI screens (same five tools)
-│       └── components/      # Reusable UI components
-├── tests/                   # Test suite
-│   ├── test_logic/          # Unit tests
-│   ├── test_integration/    # Integration tests
-│   └── test_e2e/            # End-to-end tests
+│   ├── i18n/                # UI catalogs: en, es, de, fr, it, zh
+│   └── ui/                  # Interfaces
+│       ├── app.py           # Textual app
+│       ├── screens/         # TUI screens (hub + the four tools)
+│       ├── components/      # Shared TUI components and base screens
+│       ├── gui/             # CustomTkinter GUI (hub + the four tools)
+│       └── preferences.py   # Saved UI preferences
+├── tests/                   # Unit, integration, E2E and guardrail tests
+├── packaging/               # PyInstaller build script and release notes
+├── gauntlet.sh              # The one verification command
+├── AGENTS.md                # House rules and the gauntlet contract
+├── arranque.sh              # Launcher (creates .venv on first run)
 ├── requirements.txt         # Dependencies
 └── pytest.ini               # Pytest configuration
 ```
 
-## 📄 License
+## License
 
-This project is licensed under the **GNU General Public License v3.0** (GPL-3.0-only). See the [LICENSE](LICENSE) file for details.
+This project is licensed under the GNU General Public License v3.0 (GPL-3.0-only). See the [LICENSE](LICENSE) file for details.
 
 ---
 
