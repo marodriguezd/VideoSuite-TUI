@@ -121,54 +121,59 @@ class HubScreen(Container):
             classes="resize-warning",
         )
 
-        with (
-            TabbedContent(initial="hub"),
-            TabPane("🏠 HUB", id="hub"),
-            Vertical(classes="hub-content"),
-        ):
-            with Vertical(classes="hub-section"):
-                yield Label(t("hub.main_media"))
-                self.hub_video_input = Input(
-                    placeholder=t("hub.no_media_selected"), disabled=True
-                )
-                yield self.hub_video_input
-                with Horizontal(classes="hub-row"):
-                    yield Button(
-                        t("hub.select_media"),
-                        id="hub_browse_video_btn",
-                        variant="primary",
+        with TabbedContent(initial="hub"):
+            with (
+                TabPane("🏠 HUB", id="hub"),
+                Vertical(classes="hub-content"),
+            ):
+                with Vertical(classes="hub-section"):
+                    yield Label(t("hub.main_media"))
+                    self.hub_video_input = Input(
+                        placeholder=t("hub.no_media_selected"), disabled=True
                     )
-                    yield Button(
-                        t("hub.remove"), id="hub_clear_video_btn", variant="error"
-                    )
+                    yield self.hub_video_input
+                    with Horizontal(classes="hub-row"):
+                        yield Button(
+                            t("hub.select_media"),
+                            id="hub_browse_video_btn",
+                            variant="primary",
+                        )
+                        yield Button(
+                            t("hub.remove"),
+                            id="hub_clear_video_btn",
+                            variant="error",
+                        )
 
-            with Vertical(classes="hub-section"):
-                yield Label(t("hub.export_to"))
-                self.hub_export_input = Input(
-                    placeholder=t("hub.export_placeholder"), disabled=True
-                )
-                yield self.hub_export_input
-                with Horizontal(classes="hub-row"):
-                    yield Button(
-                        t("hub.select_folder"),
-                        id="hub_browse_export_btn",
-                        variant="primary",
+                with Vertical(classes="hub-section"):
+                    yield Label(t("hub.export_to"))
+                    self.hub_export_input = Input(
+                        placeholder=t("hub.export_placeholder"), disabled=True
                     )
-                    yield Button(
-                        t("hub.remove"), id="hub_clear_export_btn", variant="error"
+                    yield self.hub_export_input
+                    with Horizontal(classes="hub-row"):
+                        yield Button(
+                            t("hub.select_folder"),
+                            id="hub_browse_export_btn",
+                            variant="primary",
+                        )
+                        yield Button(
+                            t("hub.remove"),
+                            id="hub_clear_export_btn",
+                            variant="error",
+                        )
+
+                with Vertical(classes="hub-section"):
+                    yield Label(t("hub.language"))
+                    self.language_select = Select(
+                        language_options(),
+                        value=get_language(),
+                        allow_blank=False,
+                        id="hub_language_select",
                     )
-
-            with Vertical(classes="hub-section"):
-                yield Label(t("hub.language"))
-                self.language_select = Select(
-                    language_options(),
-                    value=get_language(),
-                    allow_blank=False,
-                    id="hub_language_select",
-                )
-                yield self.language_select
-                yield Static(t("hub.language_restart_note"), classes="language-note")
-
+                    yield self.language_select
+                    yield Static(
+                        t("hub.language_restart_note"), classes="language-note"
+                    )
             with TabPane("✂️ Clipper", id="clipper"):
                 yield ClipperScreen(id="clipper_screen")
             with TabPane("🔪 Splitter", id="splitter"):
