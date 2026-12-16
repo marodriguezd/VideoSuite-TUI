@@ -25,9 +25,7 @@ async def test_all_five_panes_are_registered_with_tabbed_content():
         await pilot.pause()
         hub = app.query_one(HubScreen)
         switcher = hub.tabbed_content.query_one(ContentSwitcher)
-        pane_ids = [
-            pane.id for pane in switcher.children if isinstance(pane, TabPane)
-        ]
+        pane_ids = [pane.id for pane in switcher.children if isinstance(pane, TabPane)]
         assert pane_ids == EXPECTED_TABS
 
 
