@@ -96,6 +96,22 @@ Hub 保存共享视频和共享导出文件夹。Clipper 和 Splitter 都从 Hub
 
 批量压缩或转换文件队列。添加文件或文件夹（子文件夹可选），选择输出格式（MP4、MKV、MOV 或 WEBM）、质量配置（CRF 19、23、26 或 30）、编码预设和文件名后缀（默认为 `_compressed`），然后运行批处理，并实时显示每个文件的进度。与 Merger 一样，Compressor 在自己的选项卡中维护自己的队列。
 
+![Compressor 工具](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/compressor.png)
+
+### 桌面 GUI
+
+同一套件的桌面 GUI 版本（CustomTkinter）：
+
+![Hub 界面（GUI）](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-hub.png)
+
+![Clipper 工具（GUI）](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-clipper.png)
+
+![Splitter 工具（GUI）](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-splitter.png)
+
+![Merger 工具（GUI）](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-merger.png)
+
+![Compressor 工具（GUI）](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-compressor.png)
+
 ## 测试
 
 一条命令即可验证一切：`./gauntlet.sh` 会运行 ruff 格式检查、ruff lint、护栏测试和完整测试套件，CI 在每个拉取请求中运行的正是这条命令。最近一次已验证的运行（Python 3.14、Linux、Xvfb 下）：221 个通过，13 个跳过。
