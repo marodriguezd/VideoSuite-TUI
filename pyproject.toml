@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "videosuite-tui"
-version = "0.4.0"
+version = "0.4.1"
 description = "VideoSuite TUI: a four-tool video suite (Clipper, Splitter, Merger, Compressor) with terminal (Textual) and desktop (CustomTkinter) interfaces, powered by FFmpeg."
 readme = "README.md"
 requires-python = ">=3.14"
