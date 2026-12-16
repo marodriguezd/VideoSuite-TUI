@@ -20,7 +20,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          # ubuntu-22.04 on purpose: its glibc (2.35) keeps the Linux
+          # binary runnable on current LTS desktops. Built on
+          # ubuntu-latest (glibc 2.42), the v0.4.0 binary refused to
+          # start on Ubuntu 24.04 (glibc 2.39).
+          - os: ubuntu-22.04
             label: linux-x64
           - os: windows-latest
             label: windows-x64

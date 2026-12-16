@@ -1,36 +1,13 @@
-## VideoSuite TUI — executables
+VideoSuite TUI v0.4.1 is a maintenance release. It restores the four tools in the terminal interface and rebuilds the Linux executable for ordinary desktop systems.
 
-Standalone executables for Windows, macOS and Linux: no Python
-installation needed. Each file contains the terminal interface (TUI),
-the desktop GUI (`--gui`) and the CLI in a single binary.
+### Fixed
 
-| Download | Platform |
-| --- | --- |
-| `VideoSuite-windows-x64.exe` | Windows 10/11, x64 |
-| `VideoSuite-macos-arm64` | macOS, Apple Silicon |
-| `VideoSuite-linux-x64` | Linux, x64 |
+- The Clipper, Splitter, Merger and Compressor tabs are back in the TUI. A composition bug in the Hub nested the four tool panes inside the Hub pane itself, so only the Hub tab registered and `--tool` startup crashed with a `ValueError`. All five panes are now direct children of the tab container, and a new guardrail suite verifies that every tab registers, activates and opens via `--tool`.
+- The Linux executable is built on Ubuntu 22.04 (glibc 2.35) instead of the newest runner image (glibc 2.42). The v0.4.0 binary refused to start on Ubuntu 24.04; this one runs on any system with glibc 2.35 or newer.
+- Failed exports in Clipper, Splitter and Merger are counted and reported as partial failures instead of being announced as fully successful.
+- Preferences are written atomically, and a corrupted preferences file is kept as a timestamped backup instead of being silently discarded.
+- The folder picker closes with Escape, status messages no longer stack timers, relative output paths validate correctly, negative timestamps are rejected, and FFmpeg failures show its error tail.
 
-On macOS and Linux, make the file executable first: `chmod +x VideoSuite-*`,
-then run it.
+### Downloads
 
-### ⚠️ FFmpeg is NOT included — you need to install it
-
-VideoSuite drives the **system** `ffmpeg` and `ffprobe`; they are **not
-bundled** in these executables. Install FFmpeg and make sure it is on
-your `PATH` before running:
-
-- **Windows**: download a build from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/)
-  (or `winget install Gyan.FFmpeg`) and add its `bin` folder to `PATH`.
-- **macOS**: `brew install ffmpeg`
-- **Linux**: `sudo apt install ffmpeg` (or your distro's equivalent).
-
-If FFmpeg is missing, VideoSuite tells you at startup instead of
-failing silently.
-
-### Prefer the source?
-
-The source route is unchanged: clone the repo and run `./arranque.sh`
-(Linux/macOS) or `python src/main.py` with Python 3.14+ and the
-dependencies from `requirements.txt`.
-
-This is a **pre-release**: it has not been declared stable yet.
+Standalone executables for Windows, macOS (Apple Silicon) and Linux, each with the TUI, the GUI (`--gui`) and the CLI in one file. FFmpeg is NOT bundled: install the system `ffmpeg` and `ffprobe` and keep them on your `PATH`.
