@@ -96,6 +96,22 @@ Stellen Sie mehrere Videodateien in eine Warteschlange, ordnen Sie sie und führ
 
 Komprimiert oder konvertiert eine Warteschlange von Dateien im Stapel. Fügen Sie Dateien oder einen Ordner hinzu (Unterordner optional), wählen Sie ein Ausgabeformat (MP4, MKV, MOV oder WEBM), ein Qualitätsprofil (CRF 19, 23, 26 oder 30), ein Kodierungs-Preset und ein Dateinamenssuffix (`_compressed` als Standard) und starten Sie den Stapel mit Fortschrittsanzeige pro Datei. Wie der Merger führt der Compressor seine eigene Warteschlange in seinem Tab.
 
+![Compressor-Werkzeug](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/compressor.png)
+
+### Desktop-GUI
+
+Dieselbe Suite als Desktop-GUI (CustomTkinter):
+
+![Hub-Bildschirm (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-hub.png)
+
+![Clipper-Werkzeug (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-clipper.png)
+
+![Splitter-Werkzeug (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-splitter.png)
+
+![Merger-Werkzeug (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-merger.png)
+
+![Compressor-Werkzeug (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-compressor.png)
+
 ## Tests
 
 Ein einziger Befehl prüft alles: `./gauntlet.sh` führt die Formatprüfung von ruff, das ruff-Lint, die Guardrail-Tests und die vollständige Testsuite aus, und die CI führt genau diesen Befehl bei jedem Pull Request aus. Letzter verifizierter Lauf (Python 3.14, Linux, unter Xvfb): 221 bestanden, 13 übersprungen.

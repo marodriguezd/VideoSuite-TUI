@@ -96,6 +96,22 @@ Metti in coda più file video, ordinali e uniscili in un unico file con il demux
 
 Comprime o converte in batch una coda di file. Aggiungi file o una cartella (sottocartelle facoltative), scegli un formato di uscita (MP4, MKV, MOV o WEBM), un profilo di qualità (CRF 19, 23, 26 o 30), un preset di codifica e un suffisso per il nome del file (`_compressed` per impostazione predefinita), poi avvia il batch con l'avanzamento in tempo reale per file. Come il Merger, il Compressor mantiene la propria coda dentro la sua scheda.
 
+![Strumento Compressor](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/compressor.png)
+
+### Interfaccia grafica desktop
+
+La stessa suite come applicazione desktop (CustomTkinter):
+
+![Schermata dell'Hub (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-hub.png)
+
+![Strumento Clipper (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-clipper.png)
+
+![Strumento Splitter (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-splitter.png)
+
+![Strumento Merger (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-merger.png)
+
+![Strumento Compressor (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-compressor.png)
+
 ## Test
 
 Un solo comando verifica tutto: `./gauntlet.sh` esegue il controllo di formato di ruff, il lint di ruff, i test guardrail e la suite completa, e la CI esegue esattamente quel comando su ogni pull request. Ultima esecuzione verificata (Python 3.14, Linux, sotto Xvfb): 221 superati, 13 saltati.

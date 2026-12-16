@@ -96,6 +96,22 @@ Pon en cola varios archivos de vídeo, ordénalos y únelos en un solo archivo c
 
 Comprime o convierte por lotes una cola de archivos. Añade archivos o una carpeta (subcarpetas opcionales), elige un formato de salida (MP4, MKV, MOV o WEBM), un perfil de calidad (CRF 19, 23, 26 o 30), un preset de codificación y un sufijo de nombre (`_compressed` por defecto), y ejecuta el lote con progreso en directo por archivo. Como el Merger, el Compressor mantiene su propia cola dentro de su pestaña.
 
+![Herramienta Compressor](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/compressor.png)
+
+### Interfaz gráfica de escritorio
+
+La misma suite como aplicación de escritorio (CustomTkinter):
+
+![Pantalla del Hub (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-hub.png)
+
+![Herramienta Clipper (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-clipper.png)
+
+![Herramienta Splitter (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-splitter.png)
+
+![Herramienta Merger (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-merger.png)
+
+![Herramienta Compressor (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-compressor.png)
+
 ## Pruebas
 
 Un solo comando lo verifica todo: `./gauntlet.sh` ejecuta la comprobación de formato de ruff, el lint de ruff, las pruebas guardarraíl y la suite completa, y CI ejecuta exactamente ese comando en cada pull request. Última ejecución verificada (Python 3.14, Linux, bajo Xvfb): 221 superadas, 13 omitidas.

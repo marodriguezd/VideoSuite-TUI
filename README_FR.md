@@ -96,6 +96,22 @@ Mettez plusieurs fichiers vidéo en file, ordonnez-les et fusionnez-les en un se
 
 Compresse ou convertit par lots une file de fichiers. Ajoutez des fichiers ou un dossier (sous-dossiers en option), choisissez un format de sortie (MP4, MKV, MOV ou WEBM), un profil de qualité (CRF 19, 23, 26 ou 30), un préréglage d'encodage et un suffixe de nom de fichier (`_compressed` par défaut), puis lancez le lot avec une progression en direct par fichier. Comme le Merger, le Compressor garde sa propre file dans son onglet.
 
+![Outil Compressor](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/compressor.png)
+
+### Interface graphique de bureau
+
+La même suite en application de bureau (CustomTkinter) :
+
+![Écran du Hub (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-hub.png)
+
+![Outil Clipper (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-clipper.png)
+
+![Outil Splitter (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-splitter.png)
+
+![Outil Merger (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-merger.png)
+
+![Outil Compressor (GUI)](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-compressor.png)
+
 ## Tests
 
 Une seule commande vérifie tout : `./gauntlet.sh` exécute le contrôle de format de ruff, le lint de ruff, les tests garde-fous et la suite complète, et la CI exécute exactement cette commande sur chaque pull request. Dernière exécution vérifiée (Python 3.14, Linux, sous Xvfb) : 221 réussis, 13 ignorés.

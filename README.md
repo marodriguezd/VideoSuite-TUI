@@ -96,6 +96,22 @@ Queue several video files, order them, and merge them into a single file with FF
 
 Batch-compress or convert a queue of files. Add files or a folder (subfolders optional), pick an output format (MP4, MKV, MOV or WEBM), a quality profile (CRF 19, 23, 26 or 30), an encoding preset and a filename suffix (`_compressed` by default), then run the batch with live progress per file. Like the Merger, the Compressor keeps its own queue inside its tab.
 
+![Compressor Tool](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/compressor.png)
+
+### Desktop GUI
+
+The same suite as a desktop GUI (CustomTkinter):
+
+![GUI Hub Screen](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-hub.png)
+
+![GUI Clipper Tool](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-clipper.png)
+
+![GUI Splitter Tool](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-splitter.png)
+
+![GUI Merger Tool](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-merger.png)
+
+![GUI Compressor Tool](https://raw.githubusercontent.com/marodriguezd/VideoSuite-TUI/main/assets/gui-compressor.png)
+
 ## Testing
 
 One command verifies everything: `./gauntlet.sh` runs the ruff format check, ruff lint, the guardrail tests and the full test suite, and CI runs exactly that command on every pull request. Last verified run (Python 3.14, Linux, under Xvfb): 221 passed, 13 skipped.
