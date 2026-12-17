@@ -42,6 +42,8 @@ class MergerGUI(GuiScreenBase):
             text=t("common.clear_all"),
             fg_color="transparent",
             border_width=2,
+            border_color="#545560",
+            text_color="#C4C5D6",
             command=self._clear_media,
         )
         self.clear_button.grid(row=0, column=1, padx=10, pady=10)
@@ -146,8 +148,9 @@ class MergerGUI(GuiScreenBase):
                 row,
                 text="X",
                 width=30,
-                fg_color="#aa0000",
-                hover_color="#880000",
+                fg_color="#560D16",
+                text_color="#FFDAD6",
+                hover_color="#380D15",
                 command=lambda idx=i: self._remove_item(idx),
             )
             del_btn.grid(row=0, column=3, padx=5, pady=5)

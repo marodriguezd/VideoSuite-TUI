@@ -13,6 +13,7 @@ hiding a large third-party binary inside the download.
 Usage:  python packaging/build.py
 """
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -39,6 +40,12 @@ def _icon_args() -> list[str]:
     return [f"--icon={icon}"] if icon.exists() else []
 
 
+def _gui_theme_data() -> list[str]:
+    """Bundle the GUI's Verdigris theme JSON inside the ``ui.gui`` package."""
+    source = ROOT / "src" / "ui" / "gui" / "verdigris_theme.json"
+    return ["--add-data", f"{source}{os.pathsep}ui/gui"]
+
+
 def main() -> int:
     cmd = [
         sys.executable,
@@ -56,6 +63,7 @@ def main() -> int:
         "customtkinter",
         "--collect-all",
         "textual",
+        *_gui_theme_data(),
         str(ROOT / "src" / "main.py"),
     ]
     print("+", " ".join(cmd))

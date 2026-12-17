@@ -79,6 +79,8 @@ class ClipperGUI(RangeExportGUI):
             text=t("common.clear_all"),
             fg_color="transparent",
             border_width=2,
+            border_color="#545560",
+            text_color="#C4C5D6",
             command=self._clear_ranges,
         )
         self.clear_button.grid(row=0, column=1, padx=10, pady=10, sticky="e")
@@ -154,8 +156,9 @@ class ClipperGUI(RangeExportGUI):
                 row,
                 text="X",
                 width=30,
-                fg_color="#aa0000",
-                hover_color="#880000",
+                fg_color="#560D16",
+                text_color="#FFDAD6",
+                hover_color="#380D15",
                 command=lambda idx=i: self._remove_range(idx),
             )
             del_btn.grid(row=0, column=1, padx=5, pady=5)

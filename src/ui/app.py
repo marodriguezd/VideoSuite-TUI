@@ -7,6 +7,7 @@ from textual.widgets import Footer, Header
 
 from i18n import init_locale, t
 from ui.screens import HubScreen
+from ui.theme import VERDIGRIS_THEME
 
 
 def check_ffmpeg_available() -> tuple[bool, str]:
@@ -40,6 +41,8 @@ class VideoSliceApp(App):
     def __init__(self, start_tab: str = None, video_path: str = None, **kwargs):
         init_locale()
         super().__init__(**kwargs)
+        self.register_theme(VERDIGRIS_THEME)
+        self.theme = "verdigris"
         self.start_tab = start_tab
         self.start_video_path = video_path
 
