@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- VideoSuite app icon — master.
+     Design C (chosen by Miguel, 17 Dec 2026): an editor timeline with a cut.
+     Slate background; dark-green timeline bar with three segments
+     (mint, light green, mint); white playhead triangle over the cut point
+     and an orange marker on the cut line.
+     Reference render: candidate C in the icon selection session.
+     The desktop set (icon.png, icon.ico, icon.icns) is generated from
+     this file; do not edit the generated files by hand. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect x="0" y="0" width="1024" height="1024" rx="225" fill="#151B26"/>
+  <!-- timeline bar -->
+  <rect x="154" y="468" width="716" height="180" rx="40" fill="#1D5434"/>
+  <!-- segments -->
+  <rect x="182" y="485" width="272" height="146" rx="24" fill="#7AD7B1"/>
+  <rect x="473" y="485" width="184" height="146" rx="24" fill="#9CD87B"/>
+  <rect x="676" y="485" width="166" height="146" rx="24" fill="#7AD7B1"/>
+  <!-- cut line -->
+  <rect x="660" y="450" width="14" height="216" fill="#25303F"/>
+  <!-- cut marker -->
+  <circle cx="667" cy="556" r="24" fill="#FEAD62"/>
+  <!-- playhead -->
+  <polygon points="611,358 723,358 667,443" fill="#FFFFFF"
+           stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"/>
+</svg>

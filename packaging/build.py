@@ -18,6 +18,25 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+HERE = Path(__file__).resolve().parent
+
+
+def _icon_args() -> list[str]:
+    """The app icon for this platform, generated from ``icon.svg``.
+
+    Windows embeds the .ico, macOS the .icns; on Linux PyInstaller
+    accepts the PNG (the ELF carries no icon there — desktop launchers
+    use the same PNG). Without this the executables ship with
+    PyInstaller's default icon.
+    """
+    if sys.platform.startswith("win"):
+        name = "icon.ico"
+    elif sys.platform == "darwin":
+        name = "icon.icns"
+    else:
+        name = "icon.png"
+    icon = HERE / name
+    return [f"--icon={icon}"] if icon.exists() else []
 
 
 def main() -> int:
@@ -30,6 +49,7 @@ def main() -> int:
         "--onefile",
         "--name",
         "VideoSuite",
+        *_icon_args(),
         "--paths",
         str(ROOT / "src"),
         "--collect-all",
