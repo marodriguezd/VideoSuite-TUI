@@ -46,9 +46,7 @@ STRINGS = {
     # Command line interface (src/main.py).
     "cli.description_suffix": "Clip, split, merge and compress videos",
     "cli.gui_deps_missing": (
-        "Error: GUI dependencies are missing. Run "
-        "'.venv/bin/python -m pip install -r requirements.txt'.\n"
-        "Details: {error}"
+        "Error: GUI dependencies are missing. Run 'uv sync'.\nDetails: {error}"
     ),
     "cli.gui_help": "Launch the GUI version",
     "cli.gui_launch_failed": "Failed to launch GUI: {error}",

@@ -62,9 +62,7 @@ STRINGS = {
         "Videos schneiden, teilen, zusammenführen und komprimieren"
     ),
     "cli.gui_deps_missing": (
-        "Fehler: GUI-Abhängigkeiten fehlen. Führe "
-        "'.venv/bin/python -m pip install -r requirements.txt' aus.\n"
-        "Details: {error}"
+        "Fehler: GUI-Abhängigkeiten fehlen. Führe 'uv sync' aus.\nDetails: {error}"
     ),
     "cli.gui_help": "Die GUI-Version starten",
     "cli.gui_launch_failed": "GUI konnte nicht gestartet werden: {error}",

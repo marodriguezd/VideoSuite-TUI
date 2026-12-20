@@ -71,7 +71,7 @@ STRINGS = {
     "cli.description_suffix": "Découper, diviser, fusionner et compresser des vidéos",
     "cli.gui_deps_missing": (
         "Erreur\u00a0: les dépendances de l’interface graphique sont manquantes. "
-        "Exécute '.venv/bin/python -m pip install -r requirements.txt'.\n"
+        "Exécute 'uv sync'.\n"
         "Détails\u00a0: {error}"
     ),
     "cli.gui_help": "Lancer la version avec interface graphique",

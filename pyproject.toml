@@ -28,6 +28,12 @@ test = [
 [tool.setuptools]
 packages = []
 
+# The suite is an application, not a library: uv manages the
+# environment and the lockfile; nothing builds or installs the
+# project itself (the code runs from src/, see packaging/build.py).
+[tool.uv]
+package = false
+
 [tool.ruff]
 target-version = "py314"
 # The vendored virtualenvs live inside the repo tree; never lint them.

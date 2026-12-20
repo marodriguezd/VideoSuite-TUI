@@ -31,21 +31,25 @@ def test_test_dependencies_are_exactly_pinned():
     assert not unpinned, f"Test dependencies without an exact == pin: {unpinned}"
 
 
-def test_requirements_txt_matches_the_pins():
-    """CI installs requirements.txt; it must carry the same exact pins."""
-    requirements = {
-        line.strip()
-        for line in (REPO_ROOT / "requirements.txt")
-        .read_text(encoding="utf-8")
-        .splitlines()
-        if line.strip() and not line.startswith("#")
+def test_uv_lock_matches_the_pins():
+    """CI installs with `uv sync --locked`; the lock must carry the pins."""
+    with (REPO_ROOT / "uv.lock").open("rb") as fh:
+        lock = tomllib.load(fh)
+    locked = {
+        pkg["name"].lower().replace("-", "_"): pkg["version"] for pkg in lock["package"]
     }
     project = _pyproject()["project"]
-    declared = list(project["dependencies"]) + list(
-        project["optional-dependencies"]["test"]
+    declared = (
+        list(project["dependencies"])
+        + list(project["optional-dependencies"]["test"])
+        + list(project["optional-dependencies"]["package"])
     )
-    missing = [d for d in declared if d not in requirements]
-    assert not missing, f"Declared pins missing from requirements.txt: {missing}"
+    mismatched = []
+    for dep in declared:
+        name, _, version = dep.partition("==")
+        if locked.get(name.lower().replace("-", "_")) != version:
+            mismatched.append(dep)
+    assert not mismatched, f"Declared pins not locked at that version: {mismatched}"
 
 
 def test_version_is_semver():

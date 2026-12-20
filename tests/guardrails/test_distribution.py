@@ -38,14 +38,16 @@ def test_workflow_builds_on_all_three_desktop_oses():
         assert os_name in workflow, f"release workflow misses {os_name}"
 
 
-def test_workflow_pyinstaller_pin_matches_pyproject():
+def test_workflow_installs_the_package_extra_from_the_lock():
     with (REPO_ROOT / "pyproject.toml").open("rb") as fh:
         project = tomllib.load(fh)["project"]
     package_deps = project["optional-dependencies"]["package"]
     assert len(package_deps) == 1
-    assert package_deps[0] in _workflow(), (
-        "the release workflow must install the exact PyInstaller pin "
-        "declared in pyproject's [package] extra"
+    assert package_deps[0].startswith("pyinstaller==")
+    assert "uv sync --locked --extra package" in _workflow(), (
+        "the release workflow must install pyproject's [package] extra "
+        "from uv.lock via `uv sync --locked` (the lock itself is pinned "
+        "against pyproject by test_packaging.py)"
     )
 
 
