@@ -60,7 +60,7 @@ STRINGS = {
     "cli.description_suffix": "Recorta, divide, une y comprime vídeos",
     "cli.gui_deps_missing": (
         "Error: faltan las dependencias de la interfaz gráfica. Ejecuta "
-        "'.venv/bin/python -m pip install -r requirements.txt'.\n"
+        "'uv sync'.\n"
         "Detalles: {error}"
     ),
     "cli.gui_help": "Iniciar la versión con interfaz gráfica",

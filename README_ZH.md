@@ -36,7 +36,7 @@ cd VideoSuite-TUI
 ./arranque.sh
 ```
 
-如需手动配置环境，请运行 `python3 -m venv .venv`，然后运行 `.venv/bin/python -m pip install -r requirements.txt`。
+如需手动配置环境，请运行 `uv sync`（uv 会根据 `uv.lock` 创建 `.venv`）。
 
 ## 使用
 
@@ -148,7 +148,7 @@ VideoSuite-TUI/
 ├── gauntlet.sh              # 唯一的验证命令
 ├── AGENTS.md                # 项目规范与 gauntlet 约定
 ├── arranque.sh              # 启动脚本（首次运行时创建 .venv）
-├── requirements.txt         # 依赖
+├── uv.lock                  # 锁定的依赖（uv）
 └── pytest.ini               # Pytest 配置
 ```
 

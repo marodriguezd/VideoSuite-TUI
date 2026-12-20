@@ -21,10 +21,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg python3-tk xvfb
 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.16"
+
       - name: Install Python dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+        # The lockfile is the single source of truth: --locked fails
+        # rather than resolving anything the lock does not pin.
+        run: uv sync --locked --extra test --python python
 
       - name: Run the gauntlet
         # The same single verification command as locally: format check,

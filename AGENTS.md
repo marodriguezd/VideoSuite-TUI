@@ -29,7 +29,7 @@ guardrail test, or the gauntlet itself — and this file only points at it.
 | Public repo, public docs only: no internal docs at the root | `tests/guardrails/test_repo_hygiene.py` |
 | CI runs the gauntlet, never a hand-rolled test command | `tests/guardrails/test_repo_hygiene.py` |
 | The app is called "VideoSuite TUI" in the TUI, the GUI and the CLI | `tests/guardrails/test_branding.py` |
-| Dependencies carry exact `==` pins, identical in `pyproject.toml` and `requirements.txt` | `tests/guardrails/test_packaging.py` |
+| Dependencies carry exact `==` pins in `pyproject.toml`, locked at those versions in `uv.lock`; installs run `uv sync --locked` | `tests/guardrails/test_packaging.py` |
 | Version is semver; the release tag is `v<major>.<minor>.<patch>` and equals the pyproject version | `tests/guardrails/test_packaging.py` |
 | UI languages are exactly EN/ES/DE/FR/IT/ZH; every catalog matches the English key set and placeholders | `tests/guardrails/test_i18n_parity.py` |
 | Executables are built by PyInstaller on Windows/macOS/Linux, smoke-tested (`--help`) before upload, and published only as pre-releases; FFmpeg stays an external, declared requirement | `tests/guardrails/test_distribution.py` |

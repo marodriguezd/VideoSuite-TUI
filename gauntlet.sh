@@ -13,8 +13,8 @@ set -euo pipefail
 
 cd "$(dirname "$(realpath "$0")")"
 
-# Use the project virtualenv when present; fall back to the PATH python
-# (CI installs requirements.txt into the setup-python interpreter).
+# Use the project virtualenv when present; fall back to the PATH python.
+# CI provisions .venv with `uv sync --locked` from uv.lock.
 if [[ -x .venv314/bin/python ]]; then
     PY=.venv314/bin/python
 elif [[ -x .venv/bin/python ]]; then

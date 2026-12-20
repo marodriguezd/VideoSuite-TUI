@@ -36,7 +36,7 @@ cd VideoSuite-TUI
 ./arranque.sh
 ```
 
-Per preparare l'ambiente a mano, esegui `python3 -m venv .venv` e poi `.venv/bin/python -m pip install -r requirements.txt`.
+Per preparare l'ambiente a mano, esegui `uv sync` (uv crea `.venv` da `uv.lock`).
 
 ## Uso
 
@@ -148,7 +148,7 @@ VideoSuite-TUI/
 ├── gauntlet.sh              # L'unico comando di verifica
 ├── AGENTS.md                # Regole della casa e contratto del gauntlet
 ├── arranque.sh              # Launcher (crea .venv al primo avvio)
-├── requirements.txt         # Dipendenze
+├── uv.lock                  # Dipendenze bloccate (uv)
 └── pytest.ini               # Configurazione di pytest
 ```
 

@@ -56,9 +56,7 @@ STRINGS = {
     # Command line interface (src/main.py).
     "cli.description_suffix": "剪切、分割、合并和压缩视频",
     "cli.gui_deps_missing": (
-        "错误: 缺少 GUI 依赖. 请运行 "
-        "'.venv/bin/python -m pip install -r requirements.txt'.\n"
-        "详细信息: {error}"
+        "错误: 缺少 GUI 依赖. 请运行 'uv sync'.\n详细信息: {error}"
     ),
     "cli.gui_help": "启动 GUI 版本",
     "cli.gui_launch_failed": "启动 GUI 失败: {error}",
