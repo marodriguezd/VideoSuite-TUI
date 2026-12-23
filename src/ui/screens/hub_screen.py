@@ -6,7 +6,6 @@ from textual.message import Message
 from textual.reactive import reactive
 from textual.widgets import (
     Button,
-    Input,
     Label,
     Select,
     Static,
@@ -64,9 +63,15 @@ class HubScreen(Container):
         text-style: bold;
         color: $accent;
     }
-    .hub-section > Input {
+    .path-display {
         margin-bottom: 1;
         background: $boost;
+        height: 3;
+        padding: 1;
+    }
+    .path-display.empty {
+        color: $text-muted;
+        text-style: italic;
     }
     .hub-row {
         height: 3;
@@ -128,10 +133,10 @@ class HubScreen(Container):
             ):
                 with Vertical(classes="hub-section"):
                     yield Label(t("hub.main_media"))
-                    self.hub_video_input = Input(
-                        placeholder=t("hub.no_media_selected"), disabled=True
+                    self.hub_video_display = Static(
+                        t("hub.no_media_selected"), classes="path-display empty"
                     )
-                    yield self.hub_video_input
+                    yield self.hub_video_display
                     with Horizontal(classes="hub-row"):
                         yield Button(
                             t("hub.select_media"),
@@ -146,10 +151,10 @@ class HubScreen(Container):
 
                 with Vertical(classes="hub-section"):
                     yield Label(t("hub.export_to"))
-                    self.hub_export_input = Input(
-                        placeholder=t("hub.export_placeholder"), disabled=True
+                    self.hub_export_display = Static(
+                        t("hub.export_placeholder"), classes="path-display empty"
                     )
-                    yield self.hub_export_input
+                    yield self.hub_export_display
                     with Horizontal(classes="hub-row"):
                         yield Button(
                             t("hub.select_folder"),
@@ -199,10 +204,23 @@ class HubScreen(Container):
         tabbed = self.tabbed_content
         tabbed.watch(tabbed, "active", self._on_tab_changed)
 
+    def _show_path(self, display: Static, path: str, placeholder_key: str) -> None:
+        """Render a shared path read-only: value, or muted placeholder."""
+        display.update(path if path else t(placeholder_key))
+        display.set_class(not path, "empty")
+
     def _on_tab_changed(self, value: str) -> None:
         if value == "hub":
-            self.hub_video_input.value = self.shared_video_path
-            self.hub_export_input.value = self.shared_export_path
+            self._show_path(
+                self.hub_video_display,
+                self.shared_video_path,
+                "hub.no_media_selected",
+            )
+            self._show_path(
+                self.hub_export_display,
+                self.shared_export_path,
+                "hub.export_placeholder",
+            )
 
     def on_paste(self, event: Message) -> None:
         """Handle drag and drop (terminal paste)."""
@@ -300,7 +318,7 @@ class HubScreen(Container):
         The Merger is deliberately NOT touched: like the Compressor, it
         keeps its own queue, independent of the shared video path.
         """
-        self.hub_video_input.value = new_path
+        self._show_path(self.hub_video_display, new_path, "hub.no_media_selected")
 
         for screen_id in ["clipper_screen", "splitter_screen"]:
             try:
@@ -312,7 +330,7 @@ class HubScreen(Container):
 
     def watch_shared_export_path(self, new_path: str) -> None:
         """Propagate shared export path to Clipper and Splitter."""
-        self.hub_export_input.value = new_path
+        self._show_path(self.hub_export_display, new_path, "hub.export_placeholder")
 
         for screen_id in ["clipper_screen", "splitter_screen"]:
             try:
