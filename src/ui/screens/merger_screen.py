@@ -29,38 +29,6 @@ from ui.components import ScreenBase
 class MergerScreen(ScreenBase):
     """Screen for merging multiple videos into one."""
 
-    CSS = (
-        ScreenBase.CSS
-        + """
-    .input-section, .output-section {
-        height: auto;
-        margin-bottom: 1;
-    }
-    .section-header {
-        margin-bottom: 0;
-        text-style: bold;
-        color: $accent;
-    }
-    .input-section > .control-row {
-        margin-top: 1;
-    }
-    .output-section > Input {
-        margin-bottom: 1;
-        background: $boost;
-    }
-    .control-row {
-        height: 3;
-        spacing: 1;
-        align: center middle;
-    }
-    .control-row > Button {
-        margin: 0;
-        height: 3;
-        width: 1fr;
-    }
-    """
-    )
-
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._videos = []
