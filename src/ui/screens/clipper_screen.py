@@ -124,7 +124,7 @@ class ClipperScreen(RangeExportMixin, ScreenBase):
         end = self.end_input.value.strip()
 
         if not start:
-            self.show_status(f"⚠️ {t('clipper.start_required')}", "warning")
+            self.show_status(f"{t('clipper.start_required')}", "warning")
             return
 
         try:
@@ -132,7 +132,7 @@ class ClipperScreen(RangeExportMixin, ScreenBase):
 
             if not end:
                 if self._video_duration is None:
-                    self.show_status(f"⚠️ {t('clipper.auto_end_hint')}", "warning")
+                    self.show_status(f"{t('clipper.auto_end_hint')}", "warning")
                     return
                 e = self._video_duration
                 self.show_status(
@@ -143,7 +143,7 @@ class ClipperScreen(RangeExportMixin, ScreenBase):
                 e = parse_time(end)
 
             if not self.video_path:
-                self.show_status(f"⚠️ {t('common.load_video_first')}", "warning")
+                self.show_status(f"{t('common.load_video_first')}", "warning")
                 return
 
             r = Range(s, e, self._next_idx)
@@ -157,19 +157,19 @@ class ClipperScreen(RangeExportMixin, ScreenBase):
                 f"{int(r.duration())}s",
             )
 
-            self.show_status(f"✅ {t('clipper.range_added', idx=r.idx)}", "success")
+            self.show_status(f"{t('clipper.range_added', idx=r.idx)}", "success")
 
             self.start_input.value = ""
             self.end_input.value = ""
             self.start_input.focus()
 
         except Exception as exc:
-            self.show_status(f"❌ {t('common.error_detail', error=exc)}", "error")
+            self.show_status(f"{t('common.error_detail', error=exc)}", "error")
 
     def delete_selected_range(self):
         try:
             if self.ranges_table.row_count == 0:
-                self.show_status(f"⚠️ {t('clipper.no_ranges_delete')}", "warning")
+                self.show_status(f"{t('clipper.no_ranges_delete')}", "warning")
                 return
 
             cursor_row = self.ranges_table.cursor_row
@@ -190,4 +190,4 @@ class ClipperScreen(RangeExportMixin, ScreenBase):
             self.show_status(f"🗑️ {t('clipper.range_deleted', idx=idx)}", "warning")
 
         except Exception as exc:
-            self.show_status(f"❌ {t('common.error_deleting', error=exc)}", "error")
+            self.show_status(f"{t('common.error_deleting', error=exc)}", "error")

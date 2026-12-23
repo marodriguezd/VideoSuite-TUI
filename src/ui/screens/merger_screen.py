@@ -200,7 +200,7 @@ class MergerScreen(ScreenBase):
             self.videos_table.add_row(path)
 
         count = len(file_paths)
-        self.show_status(f"✅ {t('merger.added_videos', count=count)}", "success")
+        self.show_status(f"{t('merger.added_videos', count=count)}", "success")
 
         if self._custom_output_path is None and hasattr(self, "output_input"):
             default_path = self._get_default_output_path()
@@ -210,7 +210,7 @@ class MergerScreen(ScreenBase):
     def delete_selected_video(self):
         try:
             if self.videos_table.row_count == 0:
-                self.show_status(f"⚠️ {t('merger.no_videos_delete')}", "warning")
+                self.show_status(f"{t('merger.no_videos_delete')}", "warning")
                 return
 
             cursor_row = self.videos_table.cursor_row
@@ -229,25 +229,25 @@ class MergerScreen(ScreenBase):
             )
 
         except Exception as exc:
-            self.show_status(f"❌ {t('common.error_deleting', error=exc)}", "error")
+            self.show_status(f"{t('common.error_deleting', error=exc)}", "error")
 
     @work
     async def merge_videos(self):
         if len(self._videos) < 2:
-            self.show_status(f"⚠️ {t('merger.need_two_videos')}", "warning")
+            self.show_status(f"{t('merger.need_two_videos')}", "warning")
             return
 
         out_dir = self._get_output_directory()
 
         valid, error_msg = validate_output_path(out_dir)
         if not valid:
-            self.show_status(f"❌ {error_msg}", "error")
+            self.show_status(f"{error_msg}", "error")
             return
 
         success, error_msg = ensure_output_dir_verbose(out_dir)
         if not success:
             self.show_status(
-                f"❌ {t('common.could_not_create_output_dir', error=error_msg)}",
+                f"{t('common.could_not_create_output_dir', error=error_msg)}",
                 "error",
             )
             return
@@ -275,12 +275,12 @@ class MergerScreen(ScreenBase):
 
             if success:
                 self.show_status(
-                    f"✅ {t('merger.merge_complete', path=out_path)}", "success"
+                    f"{t('merger.merge_complete', path=out_path)}", "success"
                 )
             else:
-                self.show_status(f"❌ {t('merger.merge_failed')}", "error")
+                self.show_status(f"{t('merger.merge_failed')}", "error")
         except Exception as exc:
-            self.show_status(f"❌ {t('merger.error_during_merge', error=exc)}", "error")
+            self.show_status(f"{t('merger.error_during_merge', error=exc)}", "error")
         finally:
             with contextlib.suppress(OSError):
                 os.remove(list_path)
