@@ -43,22 +43,6 @@ from ui.components import ScreenBase
 class CompressorScreen(ScreenBase):
     """Screen for batch-compressing/converting a queue of media files."""
 
-    CSS = (
-        ScreenBase.CSS
-        + """
-    .settings-grid {
-        layout: grid;
-        grid-size: 2;
-        grid-gutter: 1;
-        height: auto;
-    }
-    .settings-grid > .input-group {
-        height: auto;
-        min-height: 5;
-    }
-    """
-    )
-
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._queue: list[str] = []

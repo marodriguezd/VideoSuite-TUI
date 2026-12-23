@@ -28,19 +28,6 @@ class ClipperScreen(RangeExportMixin, ScreenBase):
     output_folder_name = CLIPPER_OUTPUT_NAME
     empty_ranges_key = "clipper.no_ranges_export"
 
-    CSS = (
-        ScreenBase.CSS
-        + """
-    .input-section {
-        height: auto;
-    }
-    .time-inputs {
-        height: auto;
-        margin: 1 0;
-    }
-    """
-    )
-
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._ranges = []

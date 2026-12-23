@@ -32,34 +32,6 @@ class SplitterScreen(RangeExportMixin, ScreenBase):
     output_folder_name = SPLITTER_OUTPUT_NAME
     empty_ranges_key = "splitter.no_chunks_export"
 
-    CSS = (
-        ScreenBase.CSS
-        + """
-    .split-section {
-        height: auto;
-    }
-    .split-inputs {
-        height: auto;
-        margin: 1 0;
-    }
-    .input-group {
-        width: 1fr;
-    }
-    /* RadioSet is a VerticalScroll: its vertical arrangement is the
-       library's own, so the set stays vertical and compact instead of
-       fighting the container for a horizontal layout. */
-    #split_mode {
-        height: auto;
-        border: none;
-        padding: 0;
-        background: transparent;
-    }
-    #split_mode > RadioButton {
-        width: auto;
-    }
-    """
-    )
-
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._ranges = []
