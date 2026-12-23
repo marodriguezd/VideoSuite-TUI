@@ -6,9 +6,6 @@ from textual import work
 from textual.app import ComposeResult
 from textual.containers import Container
 from textual.reactive import reactive
-from textual.widgets import (
-    Static,
-)
 
 from i18n import t
 from logic import (
@@ -45,30 +42,30 @@ class RangeExportMixin:
     @work
     async def export_clips(self):
         if not self.video_path:
-            self.show_status(f"⚠️ {t('common.no_video_loaded')}", "warning")
+            self.show_status(f"{t('common.no_video_loaded')}", "warning")
             return
 
         video_path = clean_video_path(self.video_path)
 
         if not os.path.exists(video_path):
-            self.show_status(f"❌ {t('common.file_not_found_export')}", "error")
+            self.show_status(f"{t('common.file_not_found_export')}", "error")
             return
 
         if not self._ranges:
-            self.show_status(f"⚠️ {t(self.empty_ranges_key)}", "warning")
+            self.show_status(f"{t(self.empty_ranges_key)}", "warning")
             return
 
         out_dir = self._get_output_directory()
 
         valid, error_msg = validate_output_path(out_dir)
         if not valid:
-            self.show_status(f"❌ {error_msg}", "error")
+            self.show_status(f"{error_msg}", "error")
             return
 
         success, error_msg = ensure_output_dir_verbose(out_dir)
         if not success:
             self.show_status(
-                f"❌ {t('common.could_not_create_output_dir', error=error_msg)}",
+                f"{t('common.could_not_create_output_dir', error=error_msg)}",
                 "error",
             )
             return
@@ -127,8 +124,7 @@ class RangeExportMixin:
 
         if failed == 0:
             self.show_status(
-                "✅ "
-                + t(
+                t(
                     "common.export_complete",
                     completed=completed,
                     total=total,
@@ -138,7 +134,7 @@ class RangeExportMixin:
             )
         else:
             self.show_status(
-                ("⚠️ " if completed else "❌ ")
+                ""
                 + t(
                     "common.export_finished_with_errors",
                     completed=completed,
@@ -225,15 +221,6 @@ class ScreenBase(Container):
         border: round $primary;
         padding: 1;
     }
-    .status-bar {
-        dock: bottom;
-        height: 1;
-        background: $surface;
-        color: $text;
-    }
-    .status-bar.error { color: $error; }
-    .status-bar.success { color: $success; }
-    .status-bar.warning { color: $warning; }
     .progress-section {
         dock: bottom;
         height: auto;
@@ -299,8 +286,6 @@ class ScreenBase(Container):
 
     def compose(self) -> ComposeResult:
         yield from self._compose_content()
-        self.status_bar = Static("", classes="status-bar")
-        yield self.status_bar
 
     def _compose_content(self) -> ComposeResult:
         raise NotImplementedError("Subclasses must implement _compose_content")
@@ -309,23 +294,35 @@ class ScreenBase(Container):
     def video_duration(self) -> float | None:
         return self._video_duration
 
-    def show_status(self, message: str, style: str = "", duration: float = 3.0):
-        self.status_bar.update(message)
-        if style:
-            self.status_bar.set_class(True, style)
-        # One governed timer per screen: a new message cancels the
-        # previous timer, so an old countdown can never erase a newer
-        # message (the old code spawned one orphan asyncio task per
-        # call, and whichever slept longest won).
-        if getattr(self, "_status_timer", None) is not None:
-            self._status_timer.stop()
-            self._status_timer = None
-        if style not in ("error",):
-            self._status_timer = self.set_timer(duration, self._clear_status)
+    # Status is Textual's notification system (visual-fineness audit,
+    # decision D1): severity is rendered by the theme, errors stay
+    # until dismissed, and results stay long enough to be read —
+    # including the output directory they report. The hand-rolled
+    # status bar this replaces kept its own timer governance
+    # (audit 2026-12-14, high #4); notifications have no shared
+    # surface for an old message to erase a newer one from.
+    _NOTIFY_SEVERITY = {
+        "error": "error",
+        "warning": "warning",
+        "success": "information",
+        "": "information",
+    }
+    _NOTIFY_TIMEOUT = {
+        "error": 86400.0,  # a day: effectively sticky, as the bar was
+        "warning": 15.0,
+        "success": 20.0,
+        "": 10.0,
+    }
 
-    def _clear_status(self) -> None:
-        self._status_timer = None
-        self.status_bar.update("")
+    def show_status(self, message: str, style: str = "", duration: float = 3.0):
+        timeout = self._NOTIFY_TIMEOUT.get(style, 10.0)
+        if style != "error":
+            timeout = max(timeout, duration)
+        self.notify(
+            message,
+            severity=self._NOTIFY_SEVERITY.get(style, "information"),
+            timeout=timeout,
+        )
 
     def open_file_dialog(self, callback, multi: bool = False):
         """Open the native media chooser, falling back to terminal path entry."""
@@ -388,7 +385,7 @@ class ScreenBase(Container):
         path = clean_video_path(self.video_path)
 
         if not os.path.exists(path):
-            self.show_status(f"❌ {t('status.file_not_found', path=path)}", "error")
+            self.show_status(f"{t('status.file_not_found', path=path)}", "error")
             return
 
         duration = await get_video_duration(path)
@@ -399,8 +396,7 @@ class ScreenBase(Container):
         if duration is not None:
             self._video_duration = duration
             self.show_status(
-                "✅ "
-                + t(
+                t(
                     "status.media_loaded",
                     name=os.path.basename(path),
                     duration=format_hhmmss(duration),
@@ -408,4 +404,4 @@ class ScreenBase(Container):
                 "success",
             )
         else:
-            self.show_status(f"⚠️ {t('status.no_duration')}", "warning")
+            self.show_status(f"{t('status.no_duration')}", "warning")

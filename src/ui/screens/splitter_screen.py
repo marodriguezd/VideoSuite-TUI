@@ -151,7 +151,7 @@ class SplitterScreen(RangeExportMixin, ScreenBase):
     def split_video(self):
         try:
             if not self.video_path or not self._video_duration:
-                self.show_status(f"⚠️ {t('common.load_video_first')}", "warning")
+                self.show_status(f"{t('common.load_video_first')}", "warning")
                 return
 
             self._ranges = []
@@ -161,7 +161,7 @@ class SplitterScreen(RangeExportMixin, ScreenBase):
             if self._split_mode == "count":
                 total_chunks_str = self.total_chunks_input.value.strip()
                 if not total_chunks_str:
-                    self.show_status(f"⚠️ {t('splitter.enter_total_chunks')}", "warning")
+                    self.show_status(f"{t('splitter.enter_total_chunks')}", "warning")
                     return
 
                 total_chunks = int(total_chunks_str)
@@ -172,7 +172,7 @@ class SplitterScreen(RangeExportMixin, ScreenBase):
             else:
                 interval_str = self.interval_input.value.strip()
                 if not interval_str:
-                    self.show_status(f"⚠️ {t('splitter.enter_interval')}", "warning")
+                    self.show_status(f"{t('splitter.enter_interval')}", "warning")
                     return
                 if ":" not in interval_str:
                     raise ValueError(t("splitter.interval_format"))
@@ -194,9 +194,9 @@ class SplitterScreen(RangeExportMixin, ScreenBase):
                 )
 
             self.show_status(
-                f"✅ {t('splitter.generated_chunks', count=len(self._ranges))}",
+                f"{t('splitter.generated_chunks', count=len(self._ranges))}",
                 "success",
             )
 
         except Exception as exc:
-            self.show_status(f"❌ {t('common.error_detail', error=exc)}", "error")
+            self.show_status(f"{t('common.error_detail', error=exc)}", "error")

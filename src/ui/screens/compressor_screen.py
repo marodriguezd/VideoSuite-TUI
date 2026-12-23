@@ -173,16 +173,14 @@ class CompressorScreen(ScreenBase):
             self.queue_table.add_row(path)
             added += 1
         if added:
-            self.show_status(
-                f"✅ {t('compressor.added_files', count=added)}", "success"
-            )
+            self.show_status(f"{t('compressor.added_files', count=added)}", "success")
         else:
-            self.show_status(f"⚠️ {t('compressor.no_new_files')}", "warning")
+            self.show_status(f"{t('compressor.no_new_files')}", "warning")
 
     def delete_selected_file(self) -> None:
         try:
             if self.queue_table.row_count == 0:
-                self.show_status(f"⚠️ {t('compressor.no_files_remove')}", "warning")
+                self.show_status(f"{t('compressor.no_files_remove')}", "warning")
                 return
             cursor_row = self.queue_table.cursor_row
             row = self.queue_table.get_row_at(cursor_row)
@@ -200,7 +198,7 @@ class CompressorScreen(ScreenBase):
                 "warning",
             )
         except Exception as exc:
-            self.show_status(f"❌ {t('compressor.error_removing', error=exc)}", "error")
+            self.show_status(f"{t('compressor.error_removing', error=exc)}", "error")
 
     def on_video_cleared(self) -> None:
         # The Hub's shared video was cleared; Compressor's own queue is
@@ -234,7 +232,7 @@ class CompressorScreen(ScreenBase):
                         self.add_files(found)
                     else:
                         self.show_status(
-                            f"⚠️ {t('compressor.no_media_in_folder')}", "warning"
+                            f"{t('compressor.no_media_in_folder')}", "warning"
                         )
 
             self.open_folder_dialog(handle_folder)
@@ -274,7 +272,7 @@ class CompressorScreen(ScreenBase):
     @work
     async def compress_videos(self) -> None:
         if not self._queue:
-            self.show_status(f"⚠️ {t('compressor.add_files_first')}", "warning")
+            self.show_status(f"{t('compressor.add_files_first')}", "warning")
             return
 
         out_format, quality_key, preset = self._selected_values()
@@ -287,13 +285,13 @@ class CompressorScreen(ScreenBase):
         out_dir = self._get_output_directory()
         valid, error_msg = validate_output_path(out_dir)
         if not valid:
-            self.show_status(f"❌ {error_msg}", "error")
+            self.show_status(f"{error_msg}", "error")
             return
 
         success_dir, error_msg = ensure_output_dir_verbose(out_dir)
         if not success_dir:
             self.show_status(
-                f"❌ {t('common.could_not_create_output_dir', error=error_msg)}",
+                f"{t('common.could_not_create_output_dir', error=error_msg)}",
                 "error",
             )
             return
@@ -375,13 +373,12 @@ class CompressorScreen(ScreenBase):
 
         if failed == 0 and not_smaller == 0:
             self.show_status(
-                "✅ " + t("compressor.done", completed=completed, total=total),
+                t("compressor.done", completed=completed, total=total),
                 "success",
             )
         elif failed == 0:
             self.show_status(
-                "✅ "
-                + t(
+                t(
                     "compressor.done_with_notes",
                     completed=completed,
                     total=total,
@@ -391,8 +388,7 @@ class CompressorScreen(ScreenBase):
             )
         else:
             self.show_status(
-                "⚠️ "
-                + t(
+                t(
                     "compressor.finished_with_errors",
                     completed=completed,
                     failed=failed,
