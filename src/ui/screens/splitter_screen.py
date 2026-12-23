@@ -9,6 +9,8 @@ from textual.widgets import (
     Input,
     Label,
     ProgressBar,
+    RadioButton,
+    RadioSet,
     Static,
 )
 
@@ -43,6 +45,18 @@ class SplitterScreen(RangeExportMixin, ScreenBase):
     .input-group {
         width: 1fr;
     }
+    /* RadioSet is a VerticalScroll: its vertical arrangement is the
+       library's own, so the set stays vertical and compact instead of
+       fighting the container for a horizontal layout. */
+    #split_mode {
+        height: auto;
+        border: none;
+        padding: 0;
+        background: transparent;
+    }
+    #split_mode > RadioButton {
+        width: auto;
+    }
     """
     )
 
@@ -62,12 +76,13 @@ class SplitterScreen(RangeExportMixin, ScreenBase):
                 with Horizontal(classes="split-inputs"):
                     with Vertical(classes="input-group"):
                         yield Label(t("splitter.mode_label"))
-                        self.mode_toggle_btn = Button(
-                            t("splitter.mode_by_time"),
-                            id="mode_toggle_btn",
-                            variant="primary",
-                        )
-                        yield self.mode_toggle_btn
+                        with RadioSet(id="split_mode"):
+                            yield RadioButton(
+                                t("splitter.mode_by_time"), id="mode_time"
+                            )
+                            yield RadioButton(
+                                t("splitter.mode_by_chunks"), id="mode_count"
+                            )
 
                     self.interval_group = Vertical(classes="input-group")
                     with self.interval_group:
@@ -113,9 +128,7 @@ class SplitterScreen(RangeExportMixin, ScreenBase):
     def on_button_pressed(self, event: Button.Pressed) -> None:
         btn = event.button
 
-        if btn.id == "mode_toggle_btn":
-            self._toggle_split_mode()
-        elif btn.id == "split_btn":
+        if btn.id == "split_btn":
             self.split_video()
 
         elif btn.id == "export_btn":
@@ -126,18 +139,17 @@ class SplitterScreen(RangeExportMixin, ScreenBase):
         self._split_mode = get_splitter_mode()
         self._apply_split_mode_ui()
 
-    def _toggle_split_mode(self) -> None:
-        self._split_mode = "count" if self._split_mode == "time" else "time"
+    def on_radio_set_changed(self, event: RadioSet.Changed) -> None:
+        if event.radio_set.id != "split_mode":
+            return
+        self._split_mode = "count" if event.pressed.id == "mode_count" else "time"
         self._apply_split_mode_ui()
         set_splitter_mode(self._split_mode)
 
     def _apply_split_mode_ui(self) -> None:
         is_count_mode = self._split_mode == "count"
-        self.mode_toggle_btn.label = (
-            t("splitter.mode_by_chunks")
-            if is_count_mode
-            else t("splitter.mode_by_time")
-        )
+        self.query_one("#mode_count", RadioButton).value = is_count_mode
+        self.query_one("#mode_time", RadioButton).value = not is_count_mode
         self.interval_group.display = not is_count_mode
         self.count_group.display = is_count_mode
 
