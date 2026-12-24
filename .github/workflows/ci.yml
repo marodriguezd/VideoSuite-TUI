@@ -36,3 +36,13 @@ jobs:
         # lint, guardrail tests, full suite. The script runs the suite
         # under xvfb-run because there is no display here.
         run: ./gauntlet.sh
+
+      - name: Upload the gauntlet log
+        # The script's timestamped phase log: proof of life for long
+        # runs, and the first place to look when one fails. Uploaded
+        # always, on failure too.
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gauntlet-log
+          path: gauntlet.log
