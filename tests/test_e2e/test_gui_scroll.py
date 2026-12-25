@@ -15,6 +15,12 @@ class MockApp(ctk.CTk):
         self.shared_state = {"video_path": "", "export_path": ""}
 
 
+class MockEvent:
+    def __init__(self, delta, num=0):
+        self.delta = delta
+        self.num = num
+
+
 @pytest.fixture
 def mock_app():
     return MockApp()
@@ -52,11 +58,6 @@ def test_mouse_wheel_redirection_splitter(mock_app):
     screen.queue_frame._parent_canvas = mock_canvas
 
     # Simulate a mouse wheel event
-    class MockEvent:
-        def __init__(self, delta, num=0):
-            self.delta = delta
-            self.num = num
-
     # Windows/macOS style
     screen._on_mouse_wheel(MockEvent(-120))
     mock_canvas.yview_scroll.assert_called_with(1, "units")
@@ -71,11 +72,6 @@ def test_mouse_wheel_redirection_clipper(mock_app):
     mock_canvas = MagicMock()
     screen.queue_frame._parent_canvas = mock_canvas
 
-    class MockEvent:
-        def __init__(self, delta, num=0):
-            self.delta = delta
-            self.num = num
-
     screen._on_mouse_wheel(MockEvent(240))
     mock_canvas.yview_scroll.assert_called_with(-2, "units")
 
@@ -84,11 +80,6 @@ def test_mouse_wheel_redirection_compressor(mock_app):
     screen = CompressorGUI(mock_app, mock_app.shared_state)
     mock_canvas = MagicMock()
     screen.queue_frame._parent_canvas = mock_canvas
-
-    class MockEvent:
-        def __init__(self, delta, num=0):
-            self.delta = delta
-            self.num = num
 
     # Windows/macOS style
     screen._on_mouse_wheel(MockEvent(-120))
@@ -103,11 +94,6 @@ def test_mouse_wheel_redirection_merger(mock_app):
     screen = MergerGUI(mock_app, mock_app.shared_state)
     mock_canvas = MagicMock()
     screen.queue_frame._parent_canvas = mock_canvas
-
-    class MockEvent:
-        def __init__(self, delta, num=0):
-            self.delta = delta
-            self.num = num
 
     screen._on_mouse_wheel(MockEvent(0, num=5))
     mock_canvas.yview_scroll.assert_called_with(1, "units")
