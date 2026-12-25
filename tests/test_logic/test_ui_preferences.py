@@ -121,3 +121,35 @@ class TestCorruptionSafety:
         monkeypatch.chdir(tmp_path)
         assert save_preferences({"a": 1}, "prefs.json")
         assert load_preferences("prefs.json") == {"a": 1}
+
+
+def test_load_preferences_falls_back_to_legacy_path(tmp_path, monkeypatch):
+    """ES5: an empty idiomatic location reads the legacy file."""
+    import ui.preferences as preferences
+
+    new_path = tmp_path / "new" / "preferences.json"
+    legacy_path = tmp_path / "legacy" / "preferences.json"
+    legacy_path.parent.mkdir(parents=True)
+    legacy_path.write_text('{"splitter_mode": "count"}', encoding="utf-8")
+    monkeypatch.setattr(preferences, "get_preferences_path", lambda: str(new_path))
+    monkeypatch.setattr(
+        preferences, "_legacy_preferences_path", lambda: str(legacy_path)
+    )
+    assert preferences.load_preferences() == {"splitter_mode": "count"}
+
+
+def test_load_preferences_prefers_the_idiomatic_path(tmp_path, monkeypatch):
+    """ES5: when both exist, the idiomatic location wins."""
+    import ui.preferences as preferences
+
+    new_path = tmp_path / "new" / "preferences.json"
+    legacy_path = tmp_path / "legacy" / "preferences.json"
+    new_path.parent.mkdir(parents=True)
+    legacy_path.parent.mkdir(parents=True)
+    new_path.write_text('{"splitter_mode": "time"}', encoding="utf-8")
+    legacy_path.write_text('{"splitter_mode": "count"}', encoding="utf-8")
+    monkeypatch.setattr(preferences, "get_preferences_path", lambda: str(new_path))
+    monkeypatch.setattr(
+        preferences, "_legacy_preferences_path", lambda: str(legacy_path)
+    )
+    assert preferences.load_preferences() == {"splitter_mode": "time"}
