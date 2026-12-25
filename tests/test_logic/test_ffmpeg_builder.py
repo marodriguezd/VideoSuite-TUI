@@ -122,17 +122,17 @@ class TestGenerateClipFilename:
 
     def test_basic_filename(self):
         """Generate basic clip filename."""
-        filename = generate_clip_filename(1, 0.0, 30.0, "00-00-00", "00-00-30")
+        filename = generate_clip_filename(1, "00-00-00", "00-00-30")
         assert filename == "clip_1_00-00-00_to_00-00-30.mp4"
 
     def test_high_index(self):
         """Generate filename with high index."""
-        filename = generate_clip_filename(100, 600.0, 630.0, "00-10-00", "00-10-30")
+        filename = generate_clip_filename(100, "00-10-00", "00-10-30")
         assert filename == "clip_100_00-10-00_to_00-10-30.mp4"
 
     def test_long_duration(self):
         """Generate filename for long duration clip."""
-        filename = generate_clip_filename(5, 3600.0, 3700.0, "01-00-00", "01-01-40")
+        filename = generate_clip_filename(5, "01-00-00", "01-01-40")
         assert filename == "clip_5_01-00-00_to_01-01-40.mp4"
 
 

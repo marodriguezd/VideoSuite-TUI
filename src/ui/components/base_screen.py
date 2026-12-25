@@ -90,8 +90,6 @@ class RangeExportMixin:
         for r in self._ranges:
             out_name = generate_clip_filename(
                 r.idx,
-                r.start,
-                r.end,
                 format_hhmmss(r.start),
                 format_hhmmss(r.end),
                 extension=extension,

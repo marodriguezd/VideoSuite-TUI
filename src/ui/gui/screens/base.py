@@ -96,8 +96,6 @@ class RangeExportGUI(GuiScreenBase):
         for i, r in enumerate(self.ranges):
             filename = generate_clip_filename(
                 r.idx,
-                r.start,
-                r.end,
                 format_hhmmss(r.start).replace(":", "-"),
                 format_hhmmss(r.end).replace(":", "-"),
                 extension,
