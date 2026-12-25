@@ -14,6 +14,7 @@ Usage:
 
 import argparse
 import sys
+import traceback
 
 from i18n import init_locale, t
 from ui import VideoSliceApp
@@ -57,6 +58,10 @@ def main():
             print(t("cli.gui_deps_missing", error=e))
             sys.exit(1)
         except Exception as e:
+            # Escoba ES4 (25 Dec 2026): a user report of a failed GUI
+            # launch carried only the exception's one-liner; the
+            # traceback goes to stderr so the failure is diagnosable.
+            traceback.print_exc()
             print(t("cli.gui_launch_failed", error=e))
             sys.exit(1)
     else:
