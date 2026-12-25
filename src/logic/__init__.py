@@ -1,11 +1,10 @@
 """Logic module exports."""
 
 from .ffmpeg_builder import (
-    CLIPPER_OUTPUT_NAME,
+    CLIPS_OUTPUT_NAME,
     COMPRESSOR_OUTPUT_NAME,
     MERGER_OUTPUT_NAME,
     QUALITY_PROFILES,
-    SPLITTER_OUTPUT_NAME,
     build_concat_command,
     build_cut_command,
     build_output_filename,
@@ -51,8 +50,7 @@ __all__ = [
     "is_supported_media_file",
     "list_media_files_from_directory",
     "generate_clip_filename",
-    "CLIPPER_OUTPUT_NAME",
-    "SPLITTER_OUTPUT_NAME",
+    "CLIPS_OUTPUT_NAME",
     "MERGER_OUTPUT_NAME",
     "COMPRESSOR_OUTPUT_NAME",
 ]

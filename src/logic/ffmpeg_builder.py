@@ -2,8 +2,11 @@
 
 import os
 
-CLIPPER_OUTPUT_NAME = "clips_output"
-SPLITTER_OUTPUT_NAME = "clips_output"
+# Clipper and Splitter share ONE output folder on purpose
+# (escoba ES1, Miguel's verdict 25 Dec 2026): both tools cut a
+# video into clips, and their results belong side by side in the
+# same "clips_output" folder next to the source.
+CLIPS_OUTPUT_NAME = "clips_output"
 MERGER_OUTPUT_NAME = "merged_output"
 COMPRESSOR_OUTPUT_NAME = "compressed_output"
 

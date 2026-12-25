@@ -14,7 +14,7 @@ from textual.widgets import (
 
 from i18n import t
 from logic import (
-    CLIPPER_OUTPUT_NAME,
+    CLIPS_OUTPUT_NAME,
     Range,
     format_hhmmss,
     parse_time,
@@ -25,7 +25,7 @@ from ui.components import RangeExportMixin, ScreenBase
 class ClipperScreen(RangeExportMixin, ScreenBase):
     """Screen for clipping videos into custom ranges."""
 
-    output_folder_name = CLIPPER_OUTPUT_NAME
+    output_folder_name = CLIPS_OUTPUT_NAME
     empty_ranges_key = "clipper.no_ranges_export"
 
     def __init__(self, **kwargs):

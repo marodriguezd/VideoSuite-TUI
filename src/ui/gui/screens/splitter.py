@@ -7,7 +7,7 @@ import customtkinter as ctk
 
 from i18n import t
 from logic.ffmpeg_builder import (
-    SPLITTER_OUTPUT_NAME,
+    CLIPS_OUTPUT_NAME,
 )
 from logic.ffmpeg_utils import get_video_duration
 from logic.split_utils import build_ranges_by_count, build_ranges_by_interval
@@ -17,7 +17,7 @@ from .base import RangeExportGUI
 
 
 class SplitterGUI(RangeExportGUI):
-    OUTPUT_FOLDER = SPLITTER_OUTPUT_NAME
+    OUTPUT_FOLDER = CLIPS_OUTPUT_NAME
     EMPTY_QUEUE_KEY = "splitter.no_chunks"
     PROCESSING_KEY = "splitter.processing_chunk"
     """Splitter screen for dividing a video into multiple parts."""

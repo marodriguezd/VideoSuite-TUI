@@ -4,7 +4,7 @@ import customtkinter as ctk
 
 from i18n import t
 from logic.ffmpeg_builder import (
-    CLIPPER_OUTPUT_NAME,
+    CLIPS_OUTPUT_NAME,
 )
 from logic.models import Range
 from logic.time_utils import format_hhmmss, parse_time
@@ -13,7 +13,7 @@ from .base import RangeExportGUI
 
 
 class ClipperGUI(RangeExportGUI):
-    OUTPUT_FOLDER = CLIPPER_OUTPUT_NAME
+    OUTPUT_FOLDER = CLIPS_OUTPUT_NAME
     EMPTY_QUEUE_KEY = "clipper.no_ranges_queue"
     PROCESSING_KEY = "clipper.processing_clip"
     """Clipper screen for cutting specific ranges from a video."""

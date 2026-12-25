@@ -16,7 +16,7 @@ from textual.widgets import (
 
 from i18n import t
 from logic import (
-    SPLITTER_OUTPUT_NAME,
+    CLIPS_OUTPUT_NAME,
     build_ranges_by_count,
     build_ranges_by_interval,
     format_hhmmss,
@@ -29,7 +29,7 @@ from ui.preferences import get_splitter_mode, set_splitter_mode
 class SplitterScreen(RangeExportMixin, ScreenBase):
     """Screen for splitting videos into equal chunks."""
 
-    output_folder_name = SPLITTER_OUTPUT_NAME
+    output_folder_name = CLIPS_OUTPUT_NAME
     empty_ranges_key = "splitter.no_chunks_export"
 
     def __init__(self, **kwargs):
