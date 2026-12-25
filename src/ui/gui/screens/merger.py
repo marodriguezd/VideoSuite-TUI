@@ -119,10 +119,11 @@ class MergerGUI(GuiScreenBase):
             row.grid(row=i, column=0, padx=5, pady=2, sticky="ew")
             row.grid_columnconfigure(0, weight=1)
 
+            # No tooltip kwarg: the pinned CustomTkinter rejects it
+            # with ValueError for any value (escoba P0, 25 Dec 2026).
             lbl = ctk.CTkLabel(
                 row,
                 text=f"{i + 1}. {os.path.basename(path)}",
-                tooltip=path if hasattr(ctk, "CTkToolTip") else None,
             )
             lbl.grid(row=0, column=0, padx=10, pady=5, sticky="w")
 
