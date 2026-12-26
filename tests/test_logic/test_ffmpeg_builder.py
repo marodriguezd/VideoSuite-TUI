@@ -1,9 +1,8 @@
 """Tests for ffmpeg_builder module."""
 
 from logic import (
-    CLIPPER_OUTPUT_NAME,
+    CLIPS_OUTPUT_NAME,
     MERGER_OUTPUT_NAME,
-    SPLITTER_OUTPUT_NAME,
     build_concat_command,
     build_cut_command,
     generate_clip_filename,
@@ -139,13 +138,9 @@ class TestGenerateClipFilename:
 class TestOutputConstants:
     """Tests for output folder name constants."""
 
-    def test_clipper_output_name(self):
-        """Verify clipper output folder name."""
-        assert CLIPPER_OUTPUT_NAME == "clips_output"
-
-    def test_splitter_output_name(self):
-        """Verify splitter output folder name."""
-        assert SPLITTER_OUTPUT_NAME == "clips_output"
+    def test_clips_output_name(self):
+        """Verify the shared clipper/splitter output folder name."""
+        assert CLIPS_OUTPUT_NAME == "clips_output"
 
     def test_merger_output_name(self):
         """Verify merger output folder name."""
@@ -153,6 +148,5 @@ class TestOutputConstants:
 
     def test_constants_are_strings(self):
         """Verify constants are strings."""
-        assert isinstance(CLIPPER_OUTPUT_NAME, str)
-        assert isinstance(SPLITTER_OUTPUT_NAME, str)
+        assert isinstance(CLIPS_OUTPUT_NAME, str)
         assert isinstance(MERGER_OUTPUT_NAME, str)
