@@ -9,9 +9,13 @@ import tempfile
 from datetime import datetime
 from typing import Any
 
+from i18n import SUPPORTED_LOCALES
+
 DEFAULT_SPLITTER_MODE = "time"
 VALID_SPLITTER_MODES = {"time", "count"}
-VALID_LANGUAGES = {"en", "es", "de", "fr", "it", "zh"}
+# One source of truth for the closed language set (escoba P2):
+# i18n owns SUPPORTED_LOCALES; preferences only validates against it.
+VALID_LANGUAGES = set(SUPPORTED_LOCALES)
 
 
 def get_preferences_path() -> str:
