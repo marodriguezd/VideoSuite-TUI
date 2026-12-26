@@ -104,8 +104,6 @@ def build_concat_command(input_list_path: str, output_path: str) -> list[str]:
 
 def generate_clip_filename(
     idx: int,
-    start: float,
-    end: float,
     start_formatted: str,
     end_formatted: str,
     extension: str = ".mp4",

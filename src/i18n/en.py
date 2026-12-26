@@ -72,7 +72,6 @@ STRINGS = {
     "dialog.select_media_file": "Select media file",
     "dialog.select_media_files": "Select media files",
     "dialog.select_output_folder": "Select output folder",
-    "dialog.select_video_default": "Select a video",
     "dialog.use_path": "Use path",
     "dialog.video_and_audio": "Video and audio",
     # Status messages from the shared screen base.

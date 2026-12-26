@@ -81,7 +81,6 @@ STRINGS = {
     "dialog.select_media_file": "选择媒体文件",
     "dialog.select_media_files": "选择媒体文件",
     "dialog.select_output_folder": "选择输出文件夹",
-    "dialog.select_video_default": "选择视频",
     "dialog.use_path": "使用此路径",
     "dialog.video_and_audio": "视频和音频",
     # Status messages from the shared screen base.
