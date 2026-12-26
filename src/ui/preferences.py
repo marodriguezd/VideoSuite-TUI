@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import sys
 import tempfile
 from datetime import datetime
 from typing import Any
@@ -18,9 +19,28 @@ VALID_SPLITTER_MODES = {"time", "count"}
 VALID_LANGUAGES = set(SUPPORTED_LOCALES)
 
 
-def get_preferences_path() -> str:
-    """Return preferences file path."""
+def _legacy_preferences_path() -> str:
+    """The pre-ES5 location: ``~/.config`` on every platform."""
     return os.path.expanduser("~/.config/video-slice-tui/preferences.json")
+
+
+def get_preferences_path() -> str:
+    """Return the preferences file path, idiomatic per platform.
+
+    Escoba ES5 (Miguel's verdict, 25 Dec 2026): Windows keeps its
+    settings under %APPDATA%, macOS under ~/Library/Application
+    Support, Linux under $XDG_CONFIG_HOME or ~/.config — which is
+    exactly the legacy path, so Linux users see no change. Loads
+    fall back to the legacy location when the idiomatic one has
+    no file yet (see load_preferences), so nobody loses settings.
+    """
+    if sys.platform == "win32":
+        base = os.environ.get("APPDATA") or os.path.expanduser("~/AppData/Roaming")
+    elif sys.platform == "darwin":
+        base = os.path.expanduser("~/Library/Application Support")
+    else:
+        base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
+    return os.path.join(base, "video-slice-tui", "preferences.json")
 
 
 def _backup_corrupt_file(pref_path: str) -> None:
@@ -43,6 +63,12 @@ def load_preferences(path: str | None = None) -> dict[str, Any]:
     the app keeps running without destroying the stored settings.
     """
     pref_path = path or get_preferences_path()
+    if path is None and not os.path.exists(pref_path):
+        # ES5 migration: the idiomatic location is empty but the
+        # legacy one still holds the user's settings — read those.
+        legacy = _legacy_preferences_path()
+        if legacy != pref_path and os.path.exists(legacy):
+            pref_path = legacy
     try:
         with open(pref_path, encoding="utf-8") as f:
             data = json.load(f)
