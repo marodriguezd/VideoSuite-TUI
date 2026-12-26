@@ -154,6 +154,8 @@ VideoSuite-TUI/
 
 ## Lizenz
 
+Copyright (C) 2026 Miguel Ángel Rodríguez Dalí (@marodriguezd)
+
 Dieses Projekt steht unter der GNU General Public License v3.0 (GPL-3.0-only). Einzelheiten stehen in der Datei [LICENSE](LICENSE).
 
 ---
