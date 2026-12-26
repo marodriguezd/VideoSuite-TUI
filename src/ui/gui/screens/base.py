@@ -26,8 +26,10 @@ class GuiScreenBase(ctk.CTkFrame):
     """Status logging + worker-thread async runner for tool screens."""
 
     def _log(self, message):
+        # Status goes to the on-screen label only (escoba ES3,
+        # 25 Dec 2026): the old console print was invisible in the
+        # packaged Windows GUI and noise on Linux.
         self.after(0, lambda: self.status_label.configure(text=message.strip()))
-        print(message.strip())
 
     def _run_async(self, coro) -> None:
         """Run ``coro`` on a daemon worker thread; finish on the UI thread."""
